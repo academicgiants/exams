@@ -248,6 +248,29 @@
       color: var(--slate-700);
     }
 
+    .posting-schedule-banner {
+      background: linear-gradient(125deg, #0a1730 0%, #163266 60%, #12264d 100%);
+      color: var(--white);
+      border: 2.5px solid var(--gold-400);
+      border-left: 8px solid var(--gold-400);
+      border-radius: 15px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 26px rgba(5, 13, 29, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .posting-schedule-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
     .marking-ready-banner {
       background: linear-gradient(120deg, #064e3b 0%, #047857 58%, #065f46 100%);
       color: var(--white);
@@ -1404,7 +1427,7 @@
                 </div>
                 <div>
                   <strong>Instant Account Alerts</strong>
-                  <span>Learners are notified directly in their account when marking is finished.</span>
+                  <span>Learners are notified upon login about upcoming papers and finished marking.</span>
                 </div>
               </div>
               <div class="graphic-feature-card">
@@ -1438,7 +1461,7 @@
             </strong>
             <ul style="margin:2px 0 0 16px; font-size:0.79rem;">
               <li>Learners sign in with <strong>WhatsApp Number</strong>, <strong>Email</strong>, <strong>Class</strong>, and a <strong>High-Security Password</strong>.</li>
-              <li>Upon finished marking, learners receive an <strong>In-Account Notification</strong> and unlock their script with the <strong>Admin Passcode</strong>.</li>
+              <li>Upon logging in, learners see any <strong>Admin-Configured Paper Posting Schedule</strong> as well as finished marking alerts.</li>
               <li>Only genuine <strong>.pdf</strong> scripts are accepted; AI-generated work is strictly prohibited.</li>
             </ul>
           </div>
@@ -1644,6 +1667,37 @@
     </section>
 
     <section id="learnerPortal" class="hidden">
+      <!-- Admin-Configured Paper Posting Schedule Login Notice -->
+      <div id="paperPostingBanner" class="posting-schedule-banner hidden" role="status" aria-live="polite">
+        <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:260px;">
+          <div style="width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--gold-400),var(--gold-600));color:var(--navy-950);display:grid;place-items:center;flex-shrink:0;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div>
+            <div class="posting-schedule-meta">
+              <span class="badge badge-gold">EXAM POSTING NOTICE</span>
+              <span id="postingTargetClassBadge" class="badge badge-emerald">ALL CLASSES</span>
+              <span id="postingCountdownBadge" class="badge badge-navy mono">SCHEDULED</span>
+            </div>
+            <div id="postingBannerHeadline" style="font-size:0.98rem;font-weight:800;color:var(--white);margin-bottom:2px;">
+              Next Examination Papers Posting Schedule
+            </div>
+            <div id="postingBannerMessage" style="font-size:0.81rem;color:#e2e8f0;font-weight:600;">
+              Papers will be posted on schedule by the examination administrator.
+            </div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:'Montserrat',sans-serif;font-size:0.68rem;font-weight:800;color:var(--gold-400);text-transform:uppercase;letter-spacing:0.06em;">Scheduled Release</div>
+          <div id="postingBannerTime" class="mono" style="font-size:0.88rem;font-weight:800;color:#fef08a;">--</div>
+        </div>
+      </div>
+
       <div id="markingFinishedBanner" class="marking-ready-banner hidden" role="status" aria-live="polite">
         <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:260px;">
           <div style="width:44px;height:44px;border-radius:11px;background:var(--gold-400);color:var(--navy-950);display:grid;place-items:center;flex-shrink:0;">
@@ -1683,7 +1737,7 @@
               Candidate: <span id="learnerDisplayName" style="color:var(--gold-400);">Learner</span>
             </h2>
             <p style="font-size:0.81rem;color:#e2e8f0;font-weight:700;">
-              Email: <span id="learnerDisplayId"></span> &bull; Account notifications alert you immediately when marking finishes.
+              Email: <span id="learnerDisplayId"></span> &bull; Login notices &amp; marking alerts appear automatically.
             </p>
           </div>
         </div>
@@ -1893,8 +1947,62 @@
       <div id="instructorViewPublish">
         <div class="alert-box alert-notice">
           <strong style="text-transform:uppercase;font-size:0.75rem;letter-spacing:0.06em;">Examiner &amp; Admin Governance Notice:</strong>
-          Verify candidate WhatsApp/Class credentials, enforce strict PDF and anti-AI compliance, and issue a unique <strong>Script Release Passcode</strong> when finishing marking so the learner is notified in their account.
+          Configure when upcoming papers will be posted so learners are notified upon login, publish timed examination PDFs, and issue unique <strong>Script Release Passcodes</strong> when finishing marking.
         </div>
+
+        <!-- Admin-Configured Paper Posting Schedule Card -->
+        <div class="card" style="border:2px solid var(--gold-500);">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Configure Exam Posting Schedule &amp; Learner Login Notice</h2>
+              <p style="font-size:0.84rem;color:var(--slate-600);font-weight:700;">
+                Set when new examination papers will be posted. Learners will see this notice immediately upon logging in.
+              </p>
+            </div>
+            <span id="adminScheduleStatusBadge" class="badge badge-navy">Notice Status</span>
+          </div>
+
+          <form onsubmit="savePostingScheduleConfig(event)">
+            <div class="grid-3">
+              <div class="form-group">
+                <label for="postingDateTimeInput">Expected Paper Posting Date &amp; Time *</label>
+                <input type="datetime-local" id="postingDateTimeInput" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label for="postingClassScopeSelect">Target Learner Class *</label>
+                <select id="postingClassScopeSelect" class="form-control">
+                  <option value="ALL">All Classes</option>
+                  <option value="Senior 1">Senior 1 (S.1)</option>
+                  <option value="Senior 2">Senior 2 (S.2)</option>
+                  <option value="Senior 3">Senior 3 (S.3)</option>
+                  <option value="Senior 4 (UCE)">Senior 4 (UCE)</option>
+                  <option value="Senior 5 (UACE)">Senior 5 (UACE)</option>
+                  <option value="Senior 6 (UACE)">Senior 6 (UACE)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="postingNoticeActiveSelect">Login Notification Display *</label>
+                <select id="postingNoticeActiveSelect" class="form-control">
+                  <option value="true">Active (Notify Learners on Login)</option>
+                  <option value="false">Hidden / Paused</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="postingNoticeMessageInput">Learner Login Announcement Message *</label>
+              <input type="text" id="postingNoticeMessageInput" class="form-control" required placeholder="e.g. UACE Chemistry & Biology papers will be posted at the scheduled time. Keep your PDF scanner ready." />
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+              <div id="postingScheduleSavedFeedback" style="font-size:0.8rem;font-weight:800;color:var(--emerald-700);"></div>
+              <button type="submit" class="btn btn-gold">Save &amp; Publish Login Posting Notice</button>
+            </div>
+          </form>
+        </div>
+
         <div class="grid-2">
           <div class="card">
             <div class="card-header">
@@ -2183,7 +2291,8 @@
       SUBMISSIONS: 'ag_submissions_v2',
       SESSION: 'ag_active_session_v2',
       UNLOCKED_SCRIPTS: 'ag_unlocked_scripts_v2',
-      NOTIFICATIONS: 'ag_learner_notifications_v1'
+      NOTIFICATIONS: 'ag_learner_notifications_v1',
+      POSTING_SCHEDULE: 'ag_posting_schedule_v1'
     };
 
     const DEFAULT_FIREBASE_CONFIG = {
@@ -2197,7 +2306,6 @@
     };
 
     let db = null;
-    let analytics = null;
     let useCloudDatabase = false;
     let cloudInitialized = false;
     let authRole = 'learner';
@@ -2295,6 +2403,134 @@
       const isExpanded = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!isExpanded));
       body.classList.toggle('hidden', isExpanded);
+    }
+
+    function getPostingSchedule() {
+      return readLocal(STORAGE_KEYS.POSTING_SCHEDULE, null);
+    }
+
+    function populatePostingScheduleAdminForm() {
+      const sched = getPostingSchedule();
+      const dtInput = document.getElementById('postingDateTimeInput');
+      const clsSelect = document.getElementById('postingClassScopeSelect');
+      const activeSelect = document.getElementById('postingNoticeActiveSelect');
+      const msgInput = document.getElementById('postingNoticeMessageInput');
+      const badge = document.getElementById('adminScheduleStatusBadge');
+
+      if (!dtInput || !clsSelect || !activeSelect || !msgInput) return;
+
+      if (sched) {
+        dtInput.value = sched.scheduledAt || '';
+        clsSelect.value = sched.classScope || 'ALL';
+        activeSelect.value = sched.active ? 'true' : 'false';
+        msgInput.value = sched.message || '';
+        if (badge) {
+          badge.className = sched.active ? 'badge badge-emerald' : 'badge badge-gold';
+          badge.textContent = sched.active ? 'Active Login Notice' : 'Notice Paused';
+        }
+      } else {
+        activeSelect.value = 'true';
+        clsSelect.value = 'ALL';
+        msgInput.value = 'New examination papers will be posted at the scheduled time. Sign in on time and download your paper promptly.';
+        if (badge) {
+          badge.className = 'badge badge-navy';
+          badge.textContent = 'Not Yet Configured';
+        }
+      }
+    }
+
+    async function savePostingScheduleConfig(e) {
+      e.preventDefault();
+      const scheduledAt = document.getElementById('postingDateTimeInput').value;
+      const classScope = document.getElementById('postingClassScopeSelect').value || 'ALL';
+      const active = document.getElementById('postingNoticeActiveSelect').value === 'true';
+      const message = document.getElementById('postingNoticeMessageInput').value.trim();
+
+      if (!scheduledAt || !message) {
+        alert('Please set both a posting date/time and a learner announcement message.');
+        return;
+      }
+
+      const scheduleObj = {
+        id: 'POSTING_SCHEDULE',
+        scheduledAt,
+        classScope,
+        active,
+        message,
+        updatedAt: new Date().toISOString()
+      };
+
+      writeLocal(STORAGE_KEYS.POSTING_SCHEDULE, scheduleObj);
+      if (useCloudDatabase && db) {
+        db.collection('ag_config').doc('posting_schedule').set(scheduleObj, { merge: true }).catch(() => {});
+      }
+
+      populatePostingScheduleAdminForm();
+      const fb = document.getElementById('postingScheduleSavedFeedback');
+      if (fb) {
+        fb.textContent = active
+          ? 'Saved! Learners matching the class target will be notified upon login.'
+          : 'Saved! Login posting notice is currently hidden.';
+      }
+      renderLearnerPostingScheduleBanner();
+    }
+
+    function renderLearnerPostingScheduleBanner() {
+      const banner = document.getElementById('paperPostingBanner');
+      if (!banner) return;
+
+      if (!currentUser || currentUser.role !== 'learner') {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const sched = getPostingSchedule();
+      if (!sched || !sched.active || !sched.scheduledAt) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const matchesClass =
+        !sched.classScope ||
+        sched.classScope === 'ALL' ||
+        sched.classScope === currentUser.classLevel;
+
+      if (!matchesClass) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const targetDate = new Date(sched.scheduledAt);
+      const formattedTime = isNaN(targetDate.getTime())
+        ? sched.scheduledAt
+        : targetDate.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+
+      const diffMs = targetDate.getTime() - Date.now();
+      let statusLabel = 'SCHEDULED';
+      if (!isNaN(diffMs)) {
+        if (diffMs > 0) {
+          const totalMins = Math.floor(diffMs / 60000);
+          const hrs = Math.floor(totalMins / 60);
+          const mins = totalMins % 60;
+          statusLabel = hrs > 0 ? `IN ${hrs}H ${mins}M` : `IN ${mins}M`;
+        } else {
+          statusLabel = 'POSTING WINDOW REACHED';
+        }
+      }
+
+      const scopeBadge = document.getElementById('postingTargetClassBadge');
+      const countBadge = document.getElementById('postingCountdownBadge');
+      const msgEl = document.getElementById('postingBannerMessage');
+      const timeEl = document.getElementById('postingBannerTime');
+
+      if (scopeBadge) {
+        scopeBadge.textContent = sched.classScope === 'ALL' ? 'ALL CLASSES' : sched.classScope.toUpperCase();
+      }
+      if (countBadge) countBadge.textContent = statusLabel;
+      if (msgEl) msgEl.textContent = sched.message;
+      if (timeEl) timeEl.textContent = formattedTime;
+
+      banner.classList.remove('hidden');
     }
 
     async function createMarkingFinishedNotification(sub) {
@@ -2698,12 +2934,13 @@
         db = firebase.firestore();
         useCloudDatabase = true;
 
-        const [usersSnap, examsSnap, timersSnap, subSnap, notifSnap] = await Promise.all([
+        const [usersSnap, examsSnap, timersSnap, subSnap, notifSnap, schedDoc] = await Promise.all([
           db.collection('ag_users').get(),
           db.collection('ag_exams').get(),
           db.collection('ag_timers').get(),
           db.collection('ag_submissions').get(),
-          db.collection('ag_notifications').get()
+          db.collection('ag_notifications').get(),
+          db.collection('ag_config').doc('posting_schedule').get()
         ]);
 
         if (!usersSnap.empty) writeLocal(STORAGE_KEYS.USERS, usersSnap.docs.map(d => d.data()));
@@ -2715,12 +2952,17 @@
         }
         if (!subSnap.empty) writeLocal(STORAGE_KEYS.SUBMISSIONS, subSnap.docs.map(d => d.data()));
         if (!notifSnap.empty) writeLocal(STORAGE_KEYS.NOTIFICATIONS, notifSnap.docs.map(d => d.data()));
+        if (schedDoc && schedDoc.exists) {
+          writeLocal(STORAGE_KEYS.POSTING_SCHEDULE, schedDoc.data());
+        }
 
         if (currentUser && currentUser.role === 'learner') {
+          renderLearnerPostingScheduleBanner();
           renderLearnerExams(document.getElementById('examSearchInput')?.value.trim().toLowerCase() || '');
           renderLearnerNotifications();
           renderLearnerSubmissions();
         } else if (currentUser && currentUser.role === 'instructor') {
+          populatePostingScheduleAdminForm();
           renderInstructorExams();
           renderRegisteredLearners(document.getElementById('learnerSearchInput')?.value || '');
         }
@@ -2968,6 +3210,7 @@
       } else {
         document.getElementById('learnerPortal')?.classList.add('hidden');
         document.getElementById('learnerNotifWrap')?.classList.add('hidden');
+        document.getElementById('paperPostingBanner')?.classList.add('hidden');
         document.getElementById('markingFinishedBanner')?.classList.add('hidden');
         document.getElementById('floatingTimerDock')?.classList.add('hidden');
         document.getElementById('instructorPortal')?.classList.remove('hidden');
@@ -2982,6 +3225,7 @@
       document.getElementById('learnerPortal')?.classList.add('hidden');
       document.getElementById('instructorPortal')?.classList.add('hidden');
       document.getElementById('learnerNotifWrap')?.classList.add('hidden');
+      document.getElementById('paperPostingBanner')?.classList.add('hidden');
       document.getElementById('markingFinishedBanner')?.classList.add('hidden');
       document.getElementById('floatingTimerDock')?.classList.add('hidden');
       document.getElementById('logoutBtn')?.classList.add('hidden');
@@ -3033,6 +3277,7 @@
       document.getElementById('bannerWhatsappBadge').textContent = `WHATSAPP: ${currentUser.whatsapp || 'VERIFIED'}`;
       document.getElementById('vaultWhatsappDisplay').textContent = currentUser.whatsapp || 'your registered WhatsApp';
 
+      renderLearnerPostingScheduleBanner();
       renderLearnerNotifications();
       renderLearnerExams('');
       populateUploadExamDropdown();
@@ -3407,6 +3652,7 @@
     }
 
     function initInstructorPortal() {
+      populatePostingScheduleAdminForm();
       renderInstructorExams();
       randomizeCredentialFields();
       renderRegisteredLearners();
@@ -3419,6 +3665,7 @@
         document.getElementById(`instructorView${cap}`)?.classList.toggle('hidden', t !== tab);
         document.getElementById(`iNav${cap}`)?.classList.toggle('active', t === tab);
       });
+      if (tab === 'publish') populatePostingScheduleAdminForm();
       if (tab === 'mark') populateMarkingDropdown();
       if (tab === 'learners') renderRegisteredLearners();
     }
