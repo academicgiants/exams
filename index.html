@@ -1,0 +1,3120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Giants | Examination Portal &amp; Assessment System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --navy-950: #071124;
+      --navy-900: #0c1b36;
+      --navy-800: #142952;
+      --navy-700: #1d3b72;
+      --gold-600: #b8860b;
+      --gold-500: #d4a017;
+      --gold-400: #eab308;
+      --gold-100: #fef9c3;
+      --ivory-50: #fcfbf7;
+      --ivory-100: #f6f3ea;
+      --ivory-200: #ebe5d5;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --crimson-700: #b91c1c;
+      --crimson-600: #dc2626;
+      --crimson-100: #fee2e2;
+      --sapphire-600: #2563eb;
+      --sapphire-100: #dbeafe;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --white: #ffffff;
+      --shadow-sm: 0 2px 8px rgba(12, 27, 54, 0.06);
+      --shadow-md: 0 8px 24px rgba(12, 27, 54, 0.10);
+      --shadow-lg: 0 18px 42px rgba(12, 27, 54, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, var(--ivory-50) 0%, var(--ivory-100) 100%);
+      color: var(--slate-900);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(90deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: var(--white);
+      border-bottom: 3px solid var(--gold-500);
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-crest {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-500), #926706);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(212, 160, 23, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--gold-400);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-900));
+      color: var(--white);
+      border: 1px solid var(--navy-700);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-700); transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: var(--navy-950);
+      font-weight: 700;
+    }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald-600), var(--emerald-700));
+      color: var(--white);
+    }
+    .btn-emerald:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-crimson {
+      background: linear-gradient(135deg, var(--crimson-600), var(--crimson-700));
+      color: var(--white);
+    }
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy-900);
+      border: 1px solid var(--slate-300);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--ivory-100); border-color: var(--navy-800); }
+    .btn-ghost-light {
+      background: rgba(255,255,255,0.10);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn-ghost-light:hover { background: rgba(255,255,255,0.18); }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
+
+    /* Container */
+    .container {
+      max-width: 100%;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px clamp(16px, 3vw, 44px) 96px;
+    }
+
+    /* Auth Gateway (UX Pattern 08: Clean Single-Column Focus Card + Social Shortcuts) */
+    .auth-wrapper {
+      width: 100%;
+      max-width: 100%;
+      min-height: calc(100vh - 110px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--ivory-200);
+    }
+
+    @media (max-width: 840px) {
+      .auth-wrapper { grid-template-columns: 1fr; }
+    }
+
+    .auth-showcase {
+      background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 40px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .auth-showcase h1 {
+      font-size: 2.3rem;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: var(--white);
+    }
+
+    .auth-showcase p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .feature-checklist {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .feature-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--ivory-100);
+    }
+
+    .check-badge {
+      background: rgba(212, 160, 23, 0.22);
+      color: var(--gold-400);
+      border: 1px solid rgba(212, 160, 23, 0.45);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .auth-panel {
+      padding: 36px 34px;
+      background: var(--white);
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--ivory-100);
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid var(--ivory-200);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 9px 12px;
+      border: none;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--slate-700);
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* UX Pattern 03: Real-time Form Validation & Input States */
+    .form-group { margin-bottom: 14px; position: relative; }
+    .form-group label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 5px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 38px 10px 13px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: var(--ivory-50);
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy-800);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(20, 41, 82, 0.10);
+    }
+    .form-control.is-valid {
+      border-color: var(--emerald-600);
+      background: #f0fdf4;
+    }
+    .form-control.is-invalid {
+      border-color: var(--crimson-600);
+      background: #fef2f2;
+    }
+
+    .input-status-icon {
+      position: absolute;
+      right: 11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: none;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--white);
+      pointer-events: none;
+    }
+    .input-status-icon.valid { display: grid; background: var(--emerald-600); }
+    .input-status-icon.invalid { display: grid; background: var(--crimson-600); }
+
+    .validation-msg {
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+    .validation-msg.valid { color: var(--emerald-700); }
+    .validation-msg.invalid { color: var(--crimson-700); }
+
+    /* Password Toggle & Strength Guidance (UX Pattern 08 / 03) */
+    .pwd-toggle-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--slate-500);
+      cursor: pointer;
+      padding: 4px;
+      display: grid;
+      place-items: center;
+    }
+    .pwd-toggle-btn:hover { color: var(--navy-900); }
+
+    .pwd-strength-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .pwd-bar {
+      height: 5px;
+      border-radius: 99px;
+      background: var(--slate-200);
+      transition: background 0.2s ease;
+    }
+    .pwd-bar.active-weak { background: var(--crimson-600); }
+    .pwd-bar.active-fair { background: var(--gold-500); }
+    .pwd-bar.active-strong { background: var(--emerald-600); }
+
+    .pwd-checklist {
+      list-style: none;
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+      font-size: 0.74rem;
+      color: var(--slate-500);
+    }
+    .pwd-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pwd-checklist li.met {
+      color: var(--emerald-700);
+      font-weight: 600;
+    }
+    .pwd-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--slate-400);
+      display: grid;
+      place-items: center;
+      font-size: 0.62rem;
+      flex-shrink: 0;
+    }
+    .pwd-checklist li.met .pwd-dot {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: var(--white);
+    }
+
+    /* UX Pattern 01: Segmented OTP / Authorization Code Boxes */
+    .otp-group {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .otp-box {
+      width: 36px;
+      height: 42px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 8px;
+      background: var(--ivory-50);
+      color: var(--navy-900);
+      text-transform: uppercase;
+      transition: all 0.15s;
+    }
+    .otp-box:focus {
+      outline: none;
+      border-color: var(--navy-800);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(20, 41, 82, 0.12);
+    }
+
+    /* UX Pattern 08 (Right Screen): Compact Horizontal Quick-Access Row */
+    .quick-access-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 10px;
+      font-size: 0.74rem;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+    .quick-access-divider::before,
+    .quick-access-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--slate-200);
+    }
+    .quick-icon-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+    .quick-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--navy-900);
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .quick-icon-btn:hover {
+      background: var(--ivory-100);
+      border-color: var(--navy-800);
+      transform: translateY(-1px);
+    }
+
+    /* UX Pattern 06: Contextual Tooltips */
+    .tooltip-trigger {
+      display: inline-grid;
+      place-items: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--slate-200);
+      color: var(--slate-700);
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: help;
+      position: relative;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .tooltip-trigger:hover, .tooltip-trigger:focus {
+      background: var(--navy-800);
+      color: var(--white);
+    }
+    .tooltip-popover {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 230px;
+      background: #1e293b;
+      color: var(--white);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 400;
+      line-height: 1.4;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 1050;
+      text-align: left;
+    }
+    .tooltip-popover strong {
+      display: block;
+      color: var(--gold-400);
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+    }
+    .tooltip-trigger:hover .tooltip-popover,
+    .tooltip-trigger:focus .tooltip-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--ivory-200);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--ivory-200);
+    }
+
+    .card-title {
+      font-size: 1.45rem;
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    /* UX Pattern 02: Connected Horizontal Progress Stepper */
+    .stepper-track {
+      background: var(--white);
+      border: 1px solid var(--ivory-200);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+      gap: 8px;
+    }
+    @media (max-width: 720px) { .stepper-track { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+
+    .step-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .step-node:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 17px;
+      left: calc(50% + 22px);
+      width: calc(100% - 44px);
+      height: 3px;
+      background: var(--slate-200);
+      z-index: 1;
+      transition: background 0.25s;
+    }
+    @media (max-width: 720px) { .step-node::after { display: none; } }
+    .step-node.done:not(:last-child)::after {
+      background: var(--emerald-600);
+    }
+    .step-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--slate-200);
+      color: var(--slate-700);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+    .step-node.active .step-circle {
+      background: var(--navy-900);
+      color: var(--white);
+      box-shadow: 0 0 0 4px rgba(20, 41, 82, 0.14);
+    }
+    .step-node.done .step-circle {
+      background: var(--emerald-600);
+      color: var(--white);
+    }
+    .step-label {
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: var(--navy-900);
+    }
+    .step-sub {
+      font-size: 0.72rem;
+      color: var(--slate-500);
+    }
+
+    /* Sub-navigation */
+    .subnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+      background: var(--white);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--ivory-200);
+    }
+    .subnav-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+    .subnav-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    /* UX Pattern 05: Autocomplete Search Dropdown */
+    .autocomplete-wrap {
+      position: relative;
+      min-width: 260px;
+      flex: 1;
+      max-width: 380px;
+    }
+    .autocomplete-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      background: var(--ivory-50);
+    }
+    .autocomplete-input:focus {
+      outline: none;
+      border-color: var(--navy-800);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(20, 41, 82, 0.1);
+    }
+    .autocomplete-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--slate-500);
+      pointer-events: none;
+    }
+    .autocomplete-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      max-height: 220px;
+      overflow-y: auto;
+      z-index: 980;
+    }
+    .autocomplete-item {
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--ivory-100);
+    }
+    .autocomplete-item:last-child { border-bottom: none; }
+    .autocomplete-item:hover, .autocomplete-item.highlighted {
+      background: var(--gold-100);
+      color: var(--navy-950);
+    }
+
+    /* UX Pattern 07: Skeleton Loading Shimmer */
+    @keyframes shimmerPulse {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .skeleton-box {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 800px 100%;
+      animation: shimmerPulse 1.4s infinite linear;
+      border-radius: 8px;
+    }
+    .skeleton-card {
+      border: 1px solid var(--ivory-200);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--white);
+      display: grid;
+      gap: 12px;
+    }
+
+    /* Floating Accessible Countdown Timer */
+    .timer-dock {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 950;
+      background: var(--navy-950);
+      color: var(--white);
+      border: 2px solid var(--gold-500);
+      border-radius: 16px;
+      padding: 14px 20px;
+      box-shadow: var(--shadow-lg);
+      min-width: 265px;
+      transition: all 0.2s ease;
+    }
+    .timer-dock.warning {
+      border-color: var(--gold-400);
+      background: #271b04;
+    }
+    .timer-dock.expired {
+      border-color: var(--crimson-600);
+      background: #3b0707;
+      animation: pulseAlert 1.4s infinite;
+    }
+    @keyframes pulseAlert {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.65); }
+      50% { box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+    }
+    .timer-readout {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--gold-400);
+      letter-spacing: 0.04em;
+    }
+    .timer-dock.expired .timer-readout { color: #fca5a5; }
+
+    /* High-Visibility Expiry Lock Banner */
+    .expiry-banner {
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: var(--white);
+      border: 3px solid #fecaca;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(185, 28, 28, 0.32);
+    }
+    .expiry-banner h3 {
+      color: var(--white);
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-navy { background: #e0e7ff; color: var(--navy-900); }
+    .badge-gold { background: var(--gold-100); color: #854d0e; }
+    .badge-emerald { background: var(--emerald-100); color: var(--emerald-700); }
+    .badge-crimson { background: var(--crimson-100); color: var(--crimson-700); }
+
+    /* Pen Annotation Canvas */
+    .marker-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: var(--ivory-100);
+      border: 1px solid var(--ivory-200);
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .canvas-stage {
+      border: 2px dashed var(--slate-300);
+      border-radius: 12px;
+      background: #f8fafc;
+      overflow: auto;
+      max-height: 620px;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    canvas#pdfMarkerCanvas {
+      background: var(--white);
+      box-shadow: var(--shadow-md);
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--ivory-200);
+    }
+    th {
+      background: var(--ivory-100);
+      color: var(--navy-900);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* UX Pattern 04: Confirmation Dialog Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 17, 36, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .confirm-dialog-card {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--ivory-200);
+      animation: dialogPop 0.18s ease-out;
+    }
+    @keyframes dialogPop {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .confirm-icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+    }
+    .confirm-icon-circle.danger {
+      background: var(--crimson-100);
+      color: var(--crimson-600);
+    }
+    .confirm-icon-circle.primary {
+      background: var(--sapphire-100);
+      color: var(--sapphire-600);
+    }
+    .confirm-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+
+    /* Labelled Quick Help Pills */
+    .quick-help-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .quick-help-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--navy-900);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .quick-help-pill:hover {
+      background: var(--ivory-100);
+      border-color: var(--navy-800);
+      transform: translateY(-1px);
+    }
+
+    /* Collapsible Sections to Prevent Overcrowding */
+    .collapsible-panel {
+      border: 1px solid var(--ivory-200);
+      border-radius: 12px;
+      background: var(--white);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .collapsible-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      background: var(--ivory-50);
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      transition: background 0.15s ease;
+    }
+    .collapsible-toggle:hover {
+      background: var(--ivory-100);
+    }
+    .collapsible-toggle-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+    .collapsible-chevron {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+    .collapsible-toggle[aria-expanded="false"] .collapsible-chevron {
+      transform: rotate(-90deg);
+    }
+    .collapsible-body {
+      padding: 16px;
+      border-top: 1px solid var(--ivory-200);
+      background: var(--white);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-950);
+      color: #cbd5e1;
+      padding: 28px 24px;
+      border-top: 3px solid var(--gold-500);
+      margin-top: 48px;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.86rem;
+    }
+    footer a {
+      color: var(--gold-400);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .hidden { display: none !important; }
+    .alert-box {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .alert-info { background: var(--sapphire-100); color: #1e40af; border: 1px solid #93c5fd; }
+    .alert-danger { background: var(--crimson-100); color: var(--crimson-700); border: 1px solid #fca5a5; }
+    .alert-success { background: var(--emerald-100); color: var(--emerald-700); border: 1px solid #6ee7b7; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-crest" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#071124" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Academic Giants</div>
+        <div class="brand-sub">Examination &amp; Assessment Portal</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <a href="https://academicgiants.github.io" target="_blank" rel="noopener" class="btn btn-ghost-light btn-sm">
+        Visit academicgiants.github.io ↗
+      </a>
+      <a href="https://wa.me/256751341896?text=Hello%20Academic%20Giants%20Coordinator%2C%20I%20need%20assistance%20on%20the%20Examination%20Portal." target="_blank" rel="noopener" class="btn btn-emerald btn-sm">
+        WhatsApp: 0751341896
+      </a>
+      <button id="logoutBtn" type="button" class="btn btn-gold btn-sm hidden" onclick="confirmLogout()">
+        Sign Out
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+
+    <!-- 1. AUTHENTICATION GATEWAY (SIGN UP & LOGIN) -->
+    <section id="authSection">
+      <div class="auth-wrapper">
+        <div class="auth-showcase">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom:14px;">OFFICIAL ASSESSMENT SUITE</span>
+            <h1>Rigorous Timed Examinations &amp; Authentic Script Submission</h1>
+            <p>
+              Welcome to the <a href="https://academicgiants.github.io" target="_blank" rel="noopener" style="color:#eab308;font-weight:700;">Academic Giants</a> examination environment. Sign in to access scheduled theory and practical papers, download papers directly to device storage, and submit verified PDF scripts.
+            </p>
+            <ul class="feature-checklist">
+              <li><span class="check-badge">01</span><span><strong>Download-Triggered Countdown:</strong> Timer starts the instant your exam paper finishes downloading to storage.</span></li>
+              <li><span class="check-badge">02</span><span><strong>Strict Expiry Lock:</strong> Once paper duration elapses, upload gates lock immediately with high-visibility alerts.</span></li>
+              <li><span class="check-badge">03</span><span><strong>Strict PDF &amp; Anti-AI Integrity:</strong> Only authentic PDF scripts are accepted; AI-generated or AI-guided content is strictly prohibited and rejected.</span></li>
+              <li><span class="check-badge">04</span><span><strong>Digital Red-Pen Marking:</strong> Instructors annotate submitted PDF scripts page-by-page and return graded papers.</span></li>
+            </ul>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.15); padding-top:16px; font-size:0.84rem; color:#e2e8f0;">
+            Need login credentials or technical help? Contact the coordinator via
+            <a href="https://wa.me/256751341896" target="_blank" rel="noopener" style="color:#4ade80;font-weight:700;">WhatsApp (0751341896)</a>
+            or explore resources at <a href="https://academicgiants.github.io" target="_blank" rel="noopener" style="color:#eab308;font-weight:700;">academicgiants.github.io</a>.
+          </div>
+        </div>
+
+        <div class="auth-panel">
+          <!-- Role Selector -->
+          <div class="role-tabs" style="margin-bottom:20px;">
+            <button type="button" id="roleLearnerTab" class="tab-btn active" onclick="setAuthRole('learner')">Learner Portal</button>
+            <button type="button" id="roleInstructorTab" class="tab-btn" onclick="setAuthRole('instructor')">Instructor Portal</button>
+          </div>
+
+                    <div class="alert-box alert-danger" style="background:#fffbeb; color:#92400e; border-color:#f59e0b; margin-bottom:16px;">
+            <strong>⚠️ Examination &amp; Integrity Rules Notice:</strong>
+            <ul style="margin:6px 0 0 18px; font-weight:600; font-size:0.81rem;">
+              <li>The countdown timer starts immediately when your exam paper finishes downloading and locks strictly at <code>00:00:00</code>.</li>
+              <li>Only authentic <code>.pdf</code> scripts are accepted; AI-generated or AI-guided work is strictly prohibited and automatically rejected.</li>
+              <li>All login credentials and staff authorization codes are stored and managed purely in Firestore—none are hardcoded in the website code.</li>
+            </ul>
+          </div>
+          <div id="authFeedback" class="alert-box alert-danger hidden"></div>
+
+          <!-- DIRECT DUAL VIEW: SIGN IN & SIGN UP -->
+          <div style="display:grid; gap:20px;">
+            
+            <!-- COLLAPSIBLE BOX A: EXISTING ACCOUNT SIGN IN -->
+            <div class="collapsible-panel" style="border:1.5px solid var(--navy-800);">
+              <button type="button" class="collapsible-toggle" aria-expanded="true" onclick="toggleCollapsible(this, 'loginCollapsibleBody')">
+                <span id="loginBoxHeading">Existing Learner Sign In</span>
+                <span class="collapsible-toggle-meta">
+                  <span class="badge badge-navy">Login</span>
+                  <span class="collapsible-chevron">▾</span>
+                </span>
+              </button>
+              <div id="loginCollapsibleBody" class="collapsible-body">
+                <form id="loginForm" onsubmit="handleLoginSubmit(event)" novalidate>
+                  <div class="form-group">
+                    <label id="loginIdLabel" for="loginIdentifier">
+                      <span>Learner ID or Email Address</span>
+                      <span class="tooltip-trigger" tabindex="0">i
+                        <span class="tooltip-popover">
+                          <strong>Candidate Identifier</strong>
+                          Enter your assigned Academic Giants ID (e.g. AG-2026-001) or registered email address.
+                        </span>
+                      </span>
+                    </label>
+                    <div class="input-wrap">
+                      <input type="text" id="loginIdentifier" class="form-control" required placeholder="e.g. AG-2026-001 or learner@domain.com" oninput="validateIdentifierLive(this, 'loginIdMsg', 'loginIdIcon')" />
+                      <span id="loginIdIcon" class="input-status-icon"></span>
+                    </div>
+                    <div id="loginIdMsg" class="validation-msg"></div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="loginPassword">Password / Access Passcode</label>
+                    <div class="input-wrap">
+                      <input type="password" id="loginPassword" class="form-control" required placeholder="Enter your password" />
+                      <button type="button" class="pwd-toggle-btn" aria-label="Toggle password visibility" onclick="togglePasswordVisibility('loginPassword', this)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%; padding:11px;">
+                    Sign In to Learner Account
+                  </button>
+
+                  <!-- Labelled Quick Help Options -->
+                  <div class="quick-access-divider">Quick Help Options</div>
+                  <div class="quick-help-grid">
+                    <a href="https://wa.me/256751341896?text=Hello%20Coordinator%2C%20please%20issue%20or%20verify%20my%20Learner%20ID." target="_blank" rel="noopener" class="quick-help-pill">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      <span>Request Learner ID</span>
+                    </a>
+                    <a href="https://wa.me/256751341896?text=I%20forgot%20my%20Academic%20Giants%20portal%20password." target="_blank" rel="noopener" class="quick-help-pill">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                      <span>Reset Password</span>
+                    </a>
+                    <a href="https://academicgiants.github.io" target="_blank" rel="noopener" class="quick-help-pill">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                      <span>Portal Guide</span>
+                    </a>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- EXPANDED BOX B: NEW ACCOUNT REGISTRATION (SIGN UP) -->
+            <div class="card" style="border:1.5px solid var(--gold-500); margin-bottom:0; padding:20px;">
+              <div class="card-header" style="padding-bottom:10px; margin-bottom:14px;">
+                <h2 id="signupBoxHeading" class="card-title" style="font-size:1.3rem;">New Learner Registration</h2>
+                <span class="badge badge-gold">Sign Up</span>
+              </div>
+              <div id="signupCollapsibleBody">
+                <form id="signupForm" onsubmit="handleSignupSubmit(event)" novalidate>
+                  <div class="grid-2" style="gap:10px;">
+                    <div class="form-group" style="margin-bottom:8px;">
+                      <label for="signupFullName">Full Name</label>
+                      <div class="input-wrap">
+                        <input type="text" id="signupFullName" class="form-control" required placeholder="e.g. Namukasa Sarah" oninput="validateNameLive(this, 'signupNameMsg', 'signupNameIcon')" />
+                        <span id="signupNameIcon" class="input-status-icon"></span>
+                      </div>
+                      <div id="signupNameMsg" class="validation-msg"></div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:8px;">
+                      <label for="signupClassLevel">Class / Department</label>
+                      <select id="signupClassLevel" class="form-control">
+                        <option value="Senior 4 (UCE)">Senior 4 (UCE)</option>
+                        <option value="Senior 5 (UACE)">Senior 5 (UACE)</option>
+                        <option value="Senior 6 (UACE)">Senior 6 (UACE)</option>
+                        <option value="Science Department">Science Department</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group" style="margin-bottom:10px;">
+                    <label id="signupIdLabel" for="signupIdentifier">Choose Learner ID or Email</label>
+                    <div class="input-wrap">
+                      <input type="text" id="signupIdentifier" class="form-control" required placeholder="e.g. AG-2026-105 or student@gmail.com" oninput="validateIdentifierLive(this, 'signupIdMsg', 'signupIdIcon')" />
+                      <span id="signupIdIcon" class="input-status-icon"></span>
+                    </div>
+                    <div id="signupIdMsg" class="validation-msg"></div>
+                  </div>
+
+                  <!-- UX Pattern 08: Real-time Password Guidance & Strength Meter -->
+                  <div class="form-group" style="margin-bottom:12px;">
+                    <label for="signupPassword">
+                      <span>Create a Password</span>
+                      <span id="pwdStrengthLabel" style="font-size:0.75rem;color:var(--slate-500);"></span>
+                    </label>
+                    <div class="input-wrap">
+                      <input type="password" id="signupPassword" class="form-control" required placeholder="Create a strong password" oninput="evaluatePasswordStrength(this.value)" />
+                      <button type="button" class="pwd-toggle-btn" aria-label="Toggle password visibility" onclick="togglePasswordVisibility('signupPassword', this)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                    <div class="pwd-strength-bars">
+                      <div id="pwdBar1" class="pwd-bar"></div>
+                      <div id="pwdBar2" class="pwd-bar"></div>
+                      <div id="pwdBar3" class="pwd-bar"></div>
+                      <div id="pwdBar4" class="pwd-bar"></div>
+                    </div>
+                    <ul class="pwd-checklist">
+                      <li id="chkLen"><span class="pwd-dot">✓</span>At least 8 characters</li>
+                      <li id="chkNum"><span class="pwd-dot">✓</span>Includes a number</li>
+                      <li id="chkSpec"><span class="pwd-dot">✓</span>Special character</li>
+                      <li id="chkUpper"><span class="pwd-dot">✓</span>Uppercase letter</li>
+                    </ul>
+                  </div>
+
+                  <!-- UX Pattern 01: Segmented Input Boxes for Instructor Authorization Code -->
+                  <div id="instructorCodeGroup" class="form-group hidden" style="margin-bottom:12px;">
+                    <label>
+                      <span>Instructor Authorization Code (13-Char Staff Key)</span>
+                      <span class="tooltip-trigger" tabindex="0">i
+                        <span class="tooltip-popover">
+                          <strong>Staff Verification Key</strong>
+                          Enter the segmented authorization code issued by the Academic Giants coordinator (issued by Coordinator in Firestore).
+                        </span>
+                      </span>
+                    </label>
+                    <div class="otp-group" id="staffOtpContainer">
+                      <input type="text" maxlength="2" class="otp-box" data-idx="0" placeholder="••" oninput="handleOtpInput(this)" />
+                      <span style="align-self:center;font-weight:700;color:var(--slate-400);">-</span>
+                      <input type="text" maxlength="5" class="otp-box" style="width:78px;" data-idx="1" placeholder="•••••" oninput="handleOtpInput(this)" />
+                      <span style="align-self:center;font-weight:700;color:var(--slate-400);">-</span>
+                      <input type="text" maxlength="4" class="otp-box" style="width:68px;" data-idx="2" placeholder="••••" oninput="handleOtpInput(this)" />
+                    </div>
+                  </div>
+
+                  <button type="submit" id="signupSubmitBtn" class="btn btn-gold" style="width:100%; padding:11px;">
+                    Create Learner Account &amp; Enter
+                  </button>
+                </form>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LEARNER PORTAL -->
+    <section id="learnerPortal" class="hidden">
+      <!-- UX Pattern 02: Connected Horizontal Progress Stepper -->
+      <div class="stepper-track" id="learnerStepper">
+        <div class="step-node active" id="stepCard1" onclick="switchLearnerTab('exams')">
+          <div class="step-circle" id="stepCircle1">1</div>
+          <div class="step-label">Select &amp; Download</div>
+          <div class="step-sub">Save exam paper PDF</div>
+        </div>
+        <div class="step-node" id="stepCard2" onclick="switchLearnerTab('exams')">
+          <div class="step-circle" id="stepCircle2">2</div>
+          <div class="step-label">Timed Attempt</div>
+          <div class="step-sub">Auto-started countdown</div>
+        </div>
+        <div class="step-node" id="stepCard3" onclick="switchLearnerTab('upload')">
+          <div class="step-circle" id="stepCircle3">3</div>
+          <div class="step-label">PDF &amp; Anti-AI Check</div>
+          <div class="step-sub">Upload before expiry</div>
+        </div>
+        <div class="step-node" id="stepCard4" onclick="switchLearnerTab('receipts')">
+          <div class="step-circle" id="stepCircle4">4</div>
+          <div class="step-label">Marked Feedback</div>
+          <div class="step-sub">Download graded PDF</div>
+        </div>
+      </div>
+
+      <!-- Learner Subnav -->
+      <div class="subnav">
+        <button type="button" class="subnav-btn active" id="lNavExams" onclick="switchLearnerTab('exams')">Available Examinations</button>
+        <button type="button" class="subnav-btn" id="lNavUpload" onclick="switchLearnerTab('upload')">Submit Answer PDF</button>
+        <button type="button" class="subnav-btn" id="lNavReceipts" onclick="switchLearnerTab('receipts')">Submissions &amp; Marked Scripts</button>
+        <button type="button" class="subnav-btn" id="lNavAccount" onclick="switchLearnerTab('account')">Account &amp; Password</button>
+      </div>
+
+      <!-- Learner View: Available Exams -->
+      <div id="learnerViewExams">
+      <div class="alert-box alert-danger" style="background:#fffbeb; color:#92400e; border-color:#f59e0b;">
+        <strong>⚠️ Active Examination Rules &amp; Caution:</strong>
+        Downloading a paper starts your strict countdown clock—submit your genuine <code>.pdf</code> before <code>00:00:00</code>. AI-generated or AI-assisted content is strictly banned and will disqualify your script.
+      </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">
+                Scheduled Examination Papers
+                <span class="tooltip-trigger" tabindex="0">i
+                  <span class="tooltip-popover">
+                    <strong>Download-Triggered Timer</strong>
+                    Your official countdown starts the exact second the exam paper finishes saving to your device storage.
+                  </span>
+                </span>
+              </h2>
+              <p style="font-size:0.88rem;color:var(--slate-500);">
+                Logged in as <strong id="learnerDisplayName">Learner</strong> (<span id="learnerDisplayId"></span>).
+              </p>
+            </div>
+
+            <!-- UX Pattern 05: Autocomplete Search Filter for Exam Papers -->
+            <div class="autocomplete-wrap">
+              <svg class="autocomplete-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="examSearchInput" class="autocomplete-input" placeholder="Search subject or paper code..." oninput="handleExamAutocomplete(this.value)" onfocus="handleExamAutocomplete(this.value)" />
+              <div id="examAutocompleteList" class="autocomplete-dropdown hidden"></div>
+            </div>
+          </div>
+
+          <div id="learnerExamList" class="grid-2"></div>
+        </div>
+      </div>
+
+      <!-- Learner View: Upload Script -->
+      <div id="learnerViewUpload" class="hidden">
+        <div id="expiredHighAlert" class="expiry-banner hidden">
+          <h3>⛔ PAPER UPLOAD TIME HAS EXPIRED — NO UPLOAD ALLOWED</h3>
+          <p style="font-size:0.95rem;margin-bottom:12px;">
+            The official countdown timer for <strong id="expiredExamName">this examination</strong> has reached <strong>00:00:00</strong>. The submission portal is strictly locked and no late files can be accepted.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <a href="https://wa.me/256751341896?text=Hello%20Academic%20Giants%20Coordinator%2C%20my%20exam%20upload%20time%20expired%20and%20I%20need%20guidance." target="_blank" rel="noopener" class="btn btn-gold">
+              Contact Coordinator on WhatsApp (0751341896)
+            </a>
+            <a href="https://academicgiants.github.io" target="_blank" rel="noopener" class="btn btn-ghost-light">
+              Return to academicgiants.github.io
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">
+                Submit Completed Examination Script (Strict PDF)
+                <span class="tooltip-trigger" tabindex="0">i
+                  <span class="tooltip-popover">
+                    <strong>Strict PDF &amp; Anti-AI Policy</strong>
+                    Only genuine .pdf files authored independently without AI tools are accepted. Renamed files or AI metadata are blocked automatically.
+                  </span>
+                </span>
+              </h2>
+              <p style="font-size:0.88rem;color:var(--slate-500);">
+                Only genuine <code>.pdf</code> files authored independently by the candidate are accepted.
+              </p>
+            </div>
+            <span id="uploadTimerBadge" class="badge badge-navy">No Active Exam Selected</span>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="form-group">
+                <label for="submitExamSelect">Select Examination Paper</label>
+                <select id="submitExamSelect" class="form-control" onchange="syncSelectedUploadExam()"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="answerPdfInput">Upload Scanned / Exported Answer Script (PDF Format Only)</label>
+                <input type="file" id="answerPdfInput" class="form-control" accept="application/pdf,.pdf" onchange="validateSelectedPdf(event)" />
+                <small style="color:var(--slate-500);font-size:0.78rem;">File header (<code>%PDF-</code>), page structure, and AI-signature markers are inspected automatically.</small>
+              </div>
+
+              <div id="pdfValidationFeedback" class="alert-box alert-info hidden"></div>
+
+              <div class="form-group" style="background:var(--ivory-100);padding:14px;border-radius:10px;border:1px solid var(--ivory-200);">
+                <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:0;">
+                  <input type="checkbox" id="antiAiDeclaration" style="margin-top:4px;" />
+                  <span style="font-size:0.83rem;font-weight:600;color:var(--navy-900);">
+                    Academic Integrity Declaration: I certify that this work is 100% my own unaided effort. I understand that any data detected to be AI-generated or AI-guided (ChatGPT, Gemini, Copilot, or automated solvers) is strictly prohibited and automatically disqualified.
+                  </span>
+                </label>
+              </div>
+
+              <button type="button" id="submitScriptBtn" class="btn btn-emerald" style="width:100%;padding:12px;" onclick="submitLearnerScript()">
+                Verify &amp; Submit Answer PDF
+              </button>
+            </div>
+
+            <div class="collapsible-panel" style="margin-bottom:0;">
+              <button type="button" class="collapsible-toggle" aria-expanded="false" onclick="toggleCollapsible(this, 'submissionRulesBody')">
+                <span>Submission Rules &amp; Automated Checks</span>
+                <span class="collapsible-toggle-meta">
+                  <span class="badge badge-navy">Expand</span>
+                  <span class="collapsible-chevron">▾</span>
+                </span>
+              </button>
+              <div id="submissionRulesBody" class="collapsible-body hidden" style="background:var(--ivory-50);">
+                <ul style="padding-left:18px;font-size:0.86rem;color:var(--slate-700);display:grid;gap:8px;">
+                  <li><strong>Download First:</strong> You must download the paper to your storage before submitting so the timer logs your official start timestamp.</li>
+                  <li><strong>Zero Grace Period:</strong> When the timer hits <code>00:00:00</code>, uploads are blocked immediately.</li>
+                  <li><strong>Strict PDF Magic-Byte Check:</strong> Renamed Word documents or images (<code>.docx</code>, <code>.jpg</code>) are rejected.</li>
+                  <li><strong>Anti-AI Screening:</strong> PDF metadata, producer tags, and text patterns are scanned for AI generation or AI guidance signatures.</li>
+                  <li><strong>Direct Help:</strong> Reach the Academic Giants desk anytime via <a href="https://wa.me/256751341896" target="_blank" rel="noopener" style="color:var(--emerald-700);font-weight:700;">WhatsApp 0751341896</a>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learner View: Receipts & Returned Marked Scripts -->
+      <div id="learnerViewReceipts" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">My Submission Receipts &amp; Marked Scripts</h2>
+            <a href="https://academicgiants.github.io" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Academic Giants Portal ↗</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Receipt ID</th>
+                  <th>Examination</th>
+                  <th>Submitted At</th>
+                  <th>Status &amp; Score</th>
+                  <th>Returned Marked Paper</th>
+                </tr>
+              </thead>
+              <tbody id="learnerSubmissionsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learner View: Account & Password Change -->
+      <div id="learnerViewAccount" class="hidden">
+        <div class="card" style="max-width:560px;">
+          <div class="card-header">
+            <h2 class="card-title">Learner Account &amp; Password Settings</h2>
+          </div>
+          <p style="font-size:0.86rem;color:var(--slate-600);margin-bottom:16px;">
+            Update your display name or login password below. Changes take effect immediately across your account.
+          </p>
+          <div class="form-group">
+            <label>Account ID</label>
+            <input type="text" id="accReadonlyId" class="form-control" disabled />
+          </div>
+          <div class="form-group">
+            <label for="accNewName">Display Name</label>
+            <input type="text" id="accNewName" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="accNewPassword">New Password</label>
+            <input type="password" id="accNewPassword" class="form-control" placeholder="Enter new password (min 5 characters)" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="updateCurrentUserCredentials()">Save Account Changes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INSTRUCTOR PORTAL -->
+    <section id="instructorPortal" class="hidden">
+      <div class="subnav">
+        <button type="button" class="subnav-btn active" id="iNavPublish" onclick="switchInstructorTab('publish')">1. Upload &amp; Manage Exams</button>
+        <button type="button" class="subnav-btn" id="iNavMark" onclick="switchInstructorTab('mark')">2. Pen Marking &amp; Return Scripts</button>
+        <button type="button" class="subnav-btn" id="iNavLearners" onclick="switchInstructorTab('learners')">3. Generate Learner Logins</button>
+        <button type="button" class="subnav-btn" id="iNavAccount" onclick="switchInstructorTab('account')">4. Instructor Account</button>
+      </div>
+
+      <!-- Instructor Tab 1: Upload & Manage Exams -->
+      <div id="instructorViewPublish">
+      <div class="alert-box alert-danger" style="background:#fffbeb; color:#92400e; border-color:#f59e0b;">
+        <strong>⚠️ Instructor Governance &amp; Security Caution:</strong>
+        Verify all learner credentials, enforce strict PDF/anti-AI integrity rules, and review page-by-page annotations carefully before returning graded scripts.
+      </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Publish New Examination Paper</h2>
+            </div>
+            <form onsubmit="publishNewExam(event)">
+              <div class="form-group">
+                <label for="examTitleInput">Paper Title &amp; Code</label>
+                <input type="text" id="examTitleInput" class="form-control" required placeholder="e.g. UACE Chemistry Paper 1 (P525/1) — Mock" />
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="examSubjectInput">Subject</label>
+                  <input type="text" id="examSubjectInput" class="form-control" required placeholder="e.g. Chemistry / Biology" />
+                </div>
+                <div class="form-group">
+                  <label for="examDurationInput">
+                    <span>Duration (Minutes)</span>
+                    <span class="tooltip-trigger" tabindex="0">i
+                      <span class="tooltip-popover">
+                        <strong>Strict Countdown Duration</strong>
+                        Sets the exact minutes allowed from the moment each learner finishes downloading the PDF paper.
+                      </span>
+                    </span>
+                  </label>
+                  <input type="number" id="examDurationInput" class="form-control" min="1" max="360" value="90" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="examInstructionsInput">Paper Instructions</label>
+                <textarea id="examInstructionsInput" class="form-control" rows="3" required placeholder="Answer all questions. Timer begins immediately upon complete download to storage."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="examPdfUpload">Attach Examination Question Paper (PDF)</label>
+                <input type="file" id="examPdfUpload" class="form-control" accept="application/pdf,.pdf" />
+                <small style="color:var(--slate-500);font-size:0.76rem;">If no file is attached, a formatted Academic Giants exam PDF is auto-generated for download.</small>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Publish Exam to Learner Portal</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Active Examinations</h2>
+            </div>
+            <div id="instructorExamList" style="display:grid;gap:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructor Tab 2: Red-Pen Marking & Return -->
+      <div id="instructorViewMark" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Digital Red-Pen Marking Studio</h2>
+              <p style="font-size:0.86rem;color:var(--slate-500);">
+                Select a submitted learner PDF, annotate directly with the marking pen across pages, enter marks, and return the graded PDF to the learner.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="markingSubmissionSelect" class="form-control" style="min-width:250px;" onchange="loadSubmissionIntoMarker()"></select>
+            </div>
+          </div>
+
+          <div class="marker-toolbar">
+            <label style="font-size:0.8rem;font-weight:700;">Pen Color:</label>
+            <input type="color" id="penColorPicker" value="#dc2626" style="width:36px;height:32px;border:none;cursor:pointer;" />
+            <label style="font-size:0.8rem;font-weight:700;">Width:</label>
+            <input type="range" id="penWidthPicker" min="1" max="10" value="3" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="stampMark('✓')">Stamp ✓</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="stampMark('✗')">Stamp ✗</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="undoLastStroke()">Undo Stroke</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="confirmClearPage()">Clear Page</button>
+            <div style="margin-left:auto;display:flex;align-items:center;gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="changeMarkerPage(-1)">◀ Prev Page</button>
+              <span id="markerPageIndicator" class="mono" style="font-size:0.82rem;font-weight:700;">Page 1 / 1</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="changeMarkerPage(1)">Next Page ▶</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="pdfMarkerCanvas" width="760" height="980"></canvas>
+          </div>
+
+          <div class="grid-3" style="margin-top:18px;align-items:end;">
+            <div class="form-group" style="margin:0;">
+              <label for="awardedScoreInput">Final Score / Grade</label>
+              <input type="text" id="awardedScoreInput" class="form-control" placeholder="e.g. 84% (A)" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="examinerRemarkInput">Examiner Remarks</label>
+              <input type="text" id="examinerRemarkInput" class="form-control" placeholder="e.g. Clear mechanism and accurate titration steps." />
+            </div>
+            <button type="button" class="btn btn-emerald" style="padding:11px;" onclick="saveAndReturnMarkedPdf()">
+              Save Marked PDF &amp; Return to Learner
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructor Tab 3: Generate Learner Logins -->
+      <div id="instructorViewLearners" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Generate Learner Login Credentials</h2>
+            </div>
+            <form onsubmit="generateSingleLearnerAccount(event)">
+              <div class="form-group">
+                <label for="genLearnerName">Learner Full Name</label>
+                <input type="text" id="genLearnerName" class="form-control" required placeholder="e.g. Kato Brian" />
+              </div>
+              <div class="form-group">
+                <label for="genLearnerClass">Class</label>
+                <select id="genLearnerClass" class="form-control">
+                  <option value="Senior 4 (UCE)">Senior 4 (UCE)</option>
+                  <option value="Senior 5 (UACE)">Senior 5 (UACE)</option>
+                  <option value="Senior 6 (UACE)">Senior 6 (UACE)</option>
+                </select>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="genLearnerId">Assigned Learner ID</label>
+                  <input type="text" id="genLearnerId" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="genLearnerPass">Initial Passcode</label>
+                  <input type="text" id="genLearnerPass" class="form-control" required />
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline" onclick="randomizeCredentialFields()">Randomize ID &amp; Passcode</button>
+                <button type="submit" class="btn btn-primary">Create &amp; Store Learner Login</button>
+              </div>
+            </form>
+
+            <div class="collapsible-panel" style="margin-top:18px;margin-bottom:0;">
+              <button type="button" class="collapsible-toggle" aria-expanded="false" onclick="toggleCollapsible(this, 'batchGenBody')">
+                <span>Batch Generate Class Logins</span>
+                <span class="collapsible-toggle-meta">
+                  <span class="badge badge-gold">Bulk Tool</span>
+                  <span class="collapsible-chevron">▾</span>
+                </span>
+              </button>
+              <div id="batchGenBody" class="collapsible-body hidden">
+                <p style="font-size:0.8rem;color:var(--slate-500);margin-bottom:10px;">Generate multiple sequential candidate accounts at once for the selected class.</p>
+                <div style="display:flex;gap:10px;align-items:center;">
+                  <input type="number" id="batchCountInput" class="form-control" value="5" min="1" max="50" style="max-width:110px;" />
+                  <button type="button" class="btn btn-gold" onclick="generateBatchLearners()">Generate Batch Logins</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Registered Learner Credentials</h2>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <!-- UX Pattern 05: Autocomplete Search for Learners -->
+                <div class="autocomplete-wrap" style="min-width:190px;">
+                  <svg class="autocomplete-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="learnerSearchInput" class="autocomplete-input" placeholder="Filter learners..." oninput="renderRegisteredLearners(this.value)" />
+                </div>
+                <span id="learnerCountBadge" class="badge badge-navy">0 Learners</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Learner ID</th>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>Passcode</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="registeredLearnersTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructor Tab 4: Instructor Account -->
+      <div id="instructorViewAccount" class="hidden">
+        <div class="card" style="max-width:560px;">
+          <div class="card-header">
+            <h2 class="card-title">Instructor Account &amp; Password Settings</h2>
+          </div>
+          <div class="form-group">
+            <label>Instructor ID</label>
+            <input type="text" id="instReadonlyId" class="form-control" disabled />
+          </div>
+          <div class="form-group">
+            <label for="instNewName">Instructor Name</label>
+            <input type="text" id="instNewName" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="instNewPassword">New Password</label>
+            <input type="password" id="instNewPassword" class="form-control" placeholder="Enter new password" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="updateCurrentUserCredentials()">Save Instructor Changes</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- UX PATTERN 04: REUSABLE CONFIRMATION DIALOG MODAL -->
+  <div id="confirmDialogModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmDialogTitle">
+    <div class="confirm-dialog-card">
+      <div id="confirmIconWrap" class="confirm-icon-circle danger">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          <line x1="10" y1="11" x2="10" y2="17"></line>
+          <line x1="14" y1="11" x2="14" y2="17"></line>
+        </svg>
+      </div>
+      <h3 id="confirmDialogTitle" style="font-size:1.45rem;color:var(--navy-900);margin-bottom:6px;">Delete this item?</h3>
+      <p id="confirmDialogDesc" style="font-size:0.88rem;color:var(--slate-600);">This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-outline" onclick="closeConfirmDialog()">Cancel</button>
+        <button type="button" id="confirmProceedBtn" class="btn btn-crimson">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALWAYS-ACCESSIBLE FLOATING COUNTDOWN TIMER -->
+  <aside id="floatingTimerDock" class="timer-dock hidden" aria-live="polite">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;color:#cbd5e1;">Official Exam Timer</span>
+      <span id="timerStateBadge" class="badge badge-gold">RUNNING</span>
+    </div>
+    <div id="floatingTimerTitle" style="font-size:0.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;margin-bottom:4px;">
+      Paper Title
+    </div>
+    <div id="floatingTimerClock" class="timer-readout">00:00:00</div>
+    <div style="display:flex;gap:8px;margin-top:8px;">
+      <button type="button" class="btn btn-gold btn-sm" style="flex:1;" onclick="switchLearnerTab('upload')">Go to Upload</button>
+      <a href="https://wa.me/256751341896" target="_blank" rel="noopener" class="btn btn-ghost-light btn-sm">Help</a>
+    </div>
+  </aside>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Academic Giants Examination System</strong> &bull; Official Portal:
+        <a href="https://academicgiants.github.io" target="_blank" rel="noopener">academicgiants.github.io</a>
+      </div>
+      <div>
+        Coordinator Support &amp; Inquiries:
+        <a href="https://wa.me/256751341896" target="_blank" rel="noopener">WhatsApp 0751341896</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const STORAGE_KEYS = {
+      USERS: 'ag_users_v1',
+      EXAMS: 'ag_exams_v1',
+      TIMERS: 'ag_timers_v1',
+      SUBMISSIONS: 'ag_submissions_v1',
+      SESSION: 'ag_active_session_v1'
+    };
+
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAJIYYudOFCXBRh8ooneW4dScTxeXjh1bw",
+      authDomain: "exams-bbfe5.firebaseapp.com",
+      projectId: "exams-bbfe5",
+      storageBucket: "exams-bbfe5.firebasestorage.app",
+      messagingSenderId: "49122479948",
+      appId: "1:49122479948:web:6c62e1c702547666fc09e9",
+      measurementId: "G-7GDDZ7F39K"
+    };
+
+    let db = null;
+    let analytics = null;
+    let useCloudDatabase = false;
+    let authRole = 'learner';
+    let currentUser = null;
+    let timerInterval = null;
+    let activeExamIdForTimer = null;
+    let validatedPdfFile = null;
+    let validatedPdfBytes = null;
+    let pendingConfirmCallback = null;
+
+    // Marker State
+    let markerPdfDoc = null;
+    let markerCurrentPage = 1;
+    let markerTotalPages = 1;
+    let markerStrokesByPage = {};
+    let isDrawing = false;
+    let currentStroke = null;
+    let activeMarkingSubmissionId = null;
+
+    // No hardcoded login credentials or staff passcodes stored in source code.
+    // All login records and staff authorization codes are fetched/updated purely in Firestore.
+    const defaultUsers = [];
+
+    async function getCoordinatorStaffCodeFromFirestore() {
+      if (!useCloudDatabase || !db) return null;
+      try {
+        const doc = await db.collection('ag_config').doc('staff_access').get();
+        if (doc.exists) {
+          const data = doc.data() || {};
+          return String(data.staffCode || data.code || '').trim();
+        }
+        return null;
+      } catch (err) {
+        console.warn('Firestore staff_access read failed:', err);
+        return null;
+      }
+    }
+
+    const defaultExams = [
+      {
+        id: 'EXAM-CHEM-P525',
+        title: 'UACE Chemistry Paper 1 (P525/1) — Physical & Inorganic',
+        subject: 'Chemistry',
+        durationMinutes: 60,
+        instructions: 'Download the question paper to your storage. Countdown starts immediately upon download completion. Export your worked script strictly as a PDF and upload before 00:00:00.',
+        pdfBase64: null
+      },
+      {
+        id: 'EXAM-BIO-P530',
+        title: 'UACE Biology Paper 2 (P530/2) — Theory & Data Analysis',
+        subject: 'Biology',
+        durationMinutes: 45,
+        instructions: 'Answer all structured questions clearly. AI-generated or AI-guided responses are strictly prohibited and will be automatically rejected.',
+        pdfBase64: null
+      }
+    ];
+
+    function readLocal(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeLocal(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    async function hashPasscode(secret) {
+      const enc = new TextEncoder().encode(secret);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toggleCollapsible(btn, bodyId) {
+      const body = document.getElementById(bodyId);
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      body.classList.toggle('hidden', isExpanded);
+    }
+
+    // ==========================================
+    // UX PATTERN 03 & 08: REAL-TIME VALIDATION & PASSWORD GUIDANCE
+    // ==========================================
+    function validateIdentifierLive(inputEl, msgId, iconId) {
+      const val = inputEl.value.trim();
+      const msgEl = document.getElementById(msgId);
+      const iconEl = document.getElementById(iconId);
+      if (!val) {
+        inputEl.classList.remove('is-valid', 'is-invalid');
+        iconEl.className = 'input-status-icon';
+        msgEl.textContent = '';
+        return;
+      }
+      const isEmail = val.includes('@');
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      const idOk = /^[A-Za-z0-9\-_]{4,}$/.test(val);
+
+      if ((isEmail && emailOk) || (!isEmail && idOk)) {
+        inputEl.classList.add('is-valid');
+        inputEl.classList.remove('is-invalid');
+        iconEl.className = 'input-status-icon valid';
+        iconEl.textContent = '✓';
+        msgEl.className = 'validation-msg valid';
+        msgEl.textContent = 'Looks good!';
+      } else {
+        inputEl.classList.add('is-invalid');
+        inputEl.classList.remove('is-valid');
+        iconEl.className = 'input-status-icon invalid';
+        iconEl.textContent = '!';
+        msgEl.className = 'validation-msg invalid';
+        msgEl.textContent = isEmail ? 'Please enter a valid email address.' : 'Use at least 4 characters (letters, numbers, or hyphens).';
+      }
+    }
+
+    function validateNameLive(inputEl, msgId, iconId) {
+      const val = inputEl.value.trim();
+      const msgEl = document.getElementById(msgId);
+      const iconEl = document.getElementById(iconId);
+      if (!val) {
+        inputEl.classList.remove('is-valid', 'is-invalid');
+        iconEl.className = 'input-status-icon';
+        msgEl.textContent = '';
+        return;
+      }
+      if (val.length >= 3) {
+        inputEl.classList.add('is-valid');
+        inputEl.classList.remove('is-invalid');
+        iconEl.className = 'input-status-icon valid';
+        iconEl.textContent = '✓';
+        msgEl.className = 'validation-msg valid';
+        msgEl.textContent = 'Looks good!';
+      } else {
+        inputEl.classList.add('is-invalid');
+        inputEl.classList.remove('is-valid');
+        iconEl.className = 'input-status-icon invalid';
+        iconEl.textContent = '!';
+        msgEl.className = 'validation-msg invalid';
+        msgEl.textContent = 'Enter full candidate name.';
+      }
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      btn.style.color = isHidden ? 'var(--navy-900)' : 'var(--slate-500)';
+    }
+
+    function evaluatePasswordStrength(val) {
+      const hasLen = val.length >= 8;
+      const hasNum = /\d/.test(val);
+      const hasSpec = /[^A-Za-z0-9]/.test(val);
+      const hasUpper = /[A-Z]/.test(val);
+
+      document.getElementById('chkLen').classList.toggle('met', hasLen);
+      document.getElementById('chkNum').classList.toggle('met', hasNum);
+      document.getElementById('chkSpec').classList.toggle('met', hasSpec);
+      document.getElementById('chkUpper').classList.toggle('met', hasUpper);
+
+      const score = [hasLen, hasNum, hasSpec, hasUpper].filter(Boolean).length;
+      const bars = [1, 2, 3, 4].map(i => document.getElementById(`pwdBar${i}`));
+      bars.forEach(b => b.className = 'pwd-bar');
+
+      const label = document.getElementById('pwdStrengthLabel');
+      if (!val) {
+        label.textContent = '';
+        return;
+      }
+      const cls = score <= 1 ? 'active-weak' : score <= 2 ? 'active-fair' : 'active-strong';
+      for (let i = 0; i < score; i++) bars[i].classList.add(cls);
+
+      if (score <= 1) { label.textContent = 'Weak'; label.style.color = 'var(--crimson-700)'; }
+      else if (score <= 2) { label.textContent = 'Fair'; label.style.color = 'var(--gold-600)'; }
+      else if (score === 3) { label.textContent = 'Strong'; label.style.color = 'var(--emerald-700)'; }
+      else { label.textContent = 'Very Strong'; label.style.color = 'var(--emerald-700)'; }
+    }
+
+    // UX Pattern 01: Segmented OTP / Staff Key Auto-Advance
+    function handleOtpInput(el) {
+      el.value = el.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (el.value.length >= el.maxLength) {
+        const idx = parseInt(el.dataset.idx, 10);
+        const next = document.querySelector(`.otp-box[data-idx="${idx + 1}"]`);
+        if (next) next.focus();
+      }
+    }
+
+    function getStaffOtpCode() {
+      const boxes = Array.from(document.querySelectorAll('#staffOtpContainer .otp-box'));
+      return boxes.map(b => b.value.trim()).join('-');
+    }
+
+    // ==========================================
+    // UX PATTERN 04: CONFIRMATION DIALOGS
+    // ==========================================
+    function openConfirmDialog({ title, description, confirmLabel = 'Delete', tone = 'danger', onConfirm }) {
+      document.getElementById('confirmDialogTitle').textContent = title;
+      document.getElementById('confirmDialogDesc').textContent = description;
+      const btn = document.getElementById('confirmProceedBtn');
+      btn.textContent = confirmLabel;
+      btn.className = tone === 'danger' ? 'btn btn-crimson' : 'btn btn-primary';
+      const iconWrap = document.getElementById('confirmIconWrap');
+      iconWrap.className = `confirm-icon-circle ${tone}`;
+      pendingConfirmCallback = onConfirm;
+      document.getElementById('confirmDialogModal').classList.add('open');
+    }
+
+    function closeConfirmDialog() {
+      document.getElementById('confirmDialogModal').classList.remove('open');
+      pendingConfirmCallback = null;
+    }
+
+    document.getElementById('confirmProceedBtn').addEventListener('click', async () => {
+      const cb = pendingConfirmCallback;
+      closeConfirmDialog();
+      if (typeof cb === 'function') await cb();
+    });
+
+    function confirmLogout() {
+      openConfirmDialog({
+        title: 'Sign out of portal?',
+        description: 'Active countdown timers remain saved, but you will need to sign in again to submit your script.',
+        confirmLabel: 'Sign Out',
+        tone: 'primary',
+        onConfirm: () => logoutUser()
+      });
+    }
+
+    function confirmClearPage() {
+      openConfirmDialog({
+        title: 'Clear annotations on this page?',
+        description: 'All red-pen strokes and stamps on the current page will be removed. This action cannot be undone.',
+        confirmLabel: 'Clear Page',
+        tone: 'danger',
+        onConfirm: () => clearPageAnnotations()
+      });
+    }
+
+    // ==========================================
+    // STORAGE & CLOUD SYNC
+    // ==========================================
+    async function initStorage() {
+      if (!localStorage.getItem(STORAGE_KEYS.USERS)) writeLocal(STORAGE_KEYS.USERS, defaultUsers);
+      if (!localStorage.getItem(STORAGE_KEYS.EXAMS)) writeLocal(STORAGE_KEYS.EXAMS, defaultExams);
+      if (!localStorage.getItem(STORAGE_KEYS.TIMERS)) writeLocal(STORAGE_KEYS.TIMERS, {});
+      if (!localStorage.getItem(STORAGE_KEYS.SUBMISSIONS)) writeLocal(STORAGE_KEYS.SUBMISSIONS, []);
+
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(DEFAULT_FIREBASE_CONFIG);
+        db = firebase.firestore();
+        try {
+          if (typeof firebase.analytics === 'function' && location.protocol.startsWith('http')) {
+            analytics = firebase.analytics();
+          }
+        } catch (analyticsErr) {}
+        useCloudDatabase = true;
+        await syncFromCloudDatabase();
+        db.collection('ag_users').onSnapshot((snap) => {
+          const cloudUsers = snap.docs.map(d => d.data());
+          writeLocal(STORAGE_KEYS.USERS, cloudUsers);
+          if (currentUser && currentUser.role === 'instructor') {
+            renderRegisteredLearners(document.getElementById('learnerSearchInput')?.value || '');
+          }
+          if (currentUser) {
+            const freshMe = cloudUsers.find(u => u.id.toLowerCase() === currentUser.id.toLowerCase());
+            if (!freshMe) {
+              logoutUser();
+            } else {
+              currentUser = freshMe;
+              writeLocal(STORAGE_KEYS.SESSION, freshMe);
+            }
+          }
+        });
+      } catch (err) {
+        useCloudDatabase = false;
+      }
+    }
+
+    async function syncFromCloudDatabase() {
+      if (!useCloudDatabase || !db) return false;
+      try {
+        const [usersSnap, examsSnap, timersSnap, subSnap] = await Promise.all([
+          db.collection('ag_users').get(),
+          db.collection('ag_exams').get(),
+          db.collection('ag_timers').get(),
+          db.collection('ag_submissions').get()
+        ]);
+
+        if (!usersSnap.empty) {
+          writeLocal(STORAGE_KEYS.USERS, usersSnap.docs.map(d => d.data()));
+        } else {
+          writeLocal(STORAGE_KEYS.USERS, []);
+        }
+
+        if (!examsSnap.empty) {
+          writeLocal(STORAGE_KEYS.EXAMS, examsSnap.docs.map(d => d.data()));
+        } else {
+          await Promise.all(defaultExams.map(ex => db.collection('ag_exams').doc(ex.id).set(ex, { merge: true })));
+        }
+
+        if (!timersSnap.empty) {
+          const timerMap = readLocal(STORAGE_KEYS.TIMERS, {});
+          timersSnap.docs.forEach(d => { timerMap[d.id] = d.data(); });
+          writeLocal(STORAGE_KEYS.TIMERS, timerMap);
+        }
+
+        if (!subSnap.empty) {
+          writeLocal(STORAGE_KEYS.SUBMISSIONS, subSnap.docs.map(d => d.data()));
+        }
+
+        return true;
+      } catch (e) {
+        console.warn('Cloud Database sync read warning:', e);
+        return false;
+      }
+    }
+
+    async function saveUserRecord(userObj) {
+      const users = readLocal(STORAGE_KEYS.USERS, []);
+      const idx = users.findIndex(u => u.id.toLowerCase() === userObj.id.toLowerCase());
+      if (idx >= 0) users[idx] = userObj;
+      else users.push(userObj);
+      writeLocal(STORAGE_KEYS.USERS, users);
+
+      if (!useCloudDatabase || !db) {
+        throw new Error('Firestore connection is required to store or update login details.');
+      }
+      await db.collection('ag_users').doc(userObj.id).set(userObj, { merge: true });
+    }
+
+    async function deleteUserRecord(userId) {
+      const users = readLocal(STORAGE_KEYS.USERS, []).filter(u => u.id !== userId);
+      writeLocal(STORAGE_KEYS.USERS, users);
+      if (!useCloudDatabase || !db) {
+        throw new Error('Firestore connection is required to delete login details.');
+      }
+      await db.collection('ag_users').doc(userId).delete();
+    }
+
+    // Auth UI Controls
+    function setAuthRole(role) {
+      authRole = role;
+      const isLearner = role === 'learner';
+      document.getElementById('roleLearnerTab').classList.toggle('active', isLearner);
+      document.getElementById('roleInstructorTab').classList.toggle('active', !isLearner);
+
+      document.getElementById('loginBoxHeading').textContent = isLearner ? 'Existing Learner Sign In' : 'Existing Instructor Sign In';
+      document.getElementById('loginIdLabel').firstElementChild.textContent = isLearner ? 'Learner ID or Email Address' : 'Instructor ID or Email Address';
+      document.getElementById('loginIdentifier').placeholder = isLearner ? 'e.g. AG-2026-001 or learner@domain.com' : 'e.g. INST-001 or staff@domain.com';
+      document.getElementById('loginSubmitBtn').textContent = isLearner ? 'Sign In to Learner Account' : 'Sign In to Instructor Account';
+
+      document.getElementById('signupBoxHeading').textContent = isLearner ? 'New Learner Registration' : 'New Instructor Registration';
+      document.getElementById('signupIdLabel').textContent = isLearner ? 'Choose Learner ID or Email' : 'Choose Instructor ID or Email';
+      document.getElementById('signupIdentifier').placeholder = isLearner ? 'e.g. AG-2026-105' : 'e.g. INST-002';
+      document.getElementById('signupSubmitBtn').textContent = isLearner ? 'Create Learner Account & Enter' : 'Create Instructor Account & Enter';
+
+      document.getElementById('instructorCodeGroup').classList.toggle('hidden', isLearner);
+    }
+
+    function showAuthError(msg) {
+      const box = document.getElementById('authFeedback');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      document.getElementById('authFeedback').classList.add('hidden');
+      await syncFromCloudDatabase();
+
+      const identifier = document.getElementById('loginIdentifier').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const users = readLocal(STORAGE_KEYS.USERS, []);
+
+      const inputHash = await hashPasscode(password);
+      const matched = users.find(u => {
+        if (u.role !== authRole) return false;
+        const idMatch = u.id.toLowerCase() === identifier.toLowerCase() || (u.email && u.email.toLowerCase() === identifier.toLowerCase());
+        if (!idMatch) return false;
+        if (u.passwordHash) return u.passwordHash === inputHash;
+        return u.password === password;
+      });
+
+      if (!matched) {
+        showAuthError(`Invalid ${authRole} credentials. Check your ID/Email and password, or register below.`);
+        return;
+      }
+      loginSuccess(matched);
+    }
+
+    async function handleSignupSubmit(e) {
+      e.preventDefault();
+      document.getElementById('authFeedback').classList.add('hidden');
+      await syncFromCloudDatabase();
+
+      const fullName = document.getElementById('signupFullName').value.trim();
+      const classLevel = document.getElementById('signupClassLevel').value;
+      const identifier = document.getElementById('signupIdentifier').value.trim();
+      const password = document.getElementById('signupPassword').value.trim();
+      const users = readLocal(STORAGE_KEYS.USERS, []);
+
+      if (!fullName || fullName.length < 3) {
+        showAuthError('Please enter your full name.');
+        return;
+      }
+      if (!identifier) {
+        showAuthError('Please choose a Learner ID or Email.');
+        return;
+      }
+      if (password.length < 5) {
+        showAuthError('Please choose a password with at least 5 characters.');
+        return;
+      }
+      if (authRole === 'instructor') {
+        const code = getStaffOtpCode();
+        const validStaffCode = await getCoordinatorStaffCodeFromFirestore();
+        if (!validStaffCode || code !== validStaffCode) {
+          showAuthError('Invalid Instructor Authorization Code. Contact the Academic Giants administrator on WhatsApp 0751341896.');
+          return;
+        }
+      }
+      if (users.some(u => u.id.toLowerCase() === identifier.toLowerCase())) {
+        showAuthError('An account with this ID or Email already exists. Use the Sign In box above.');
+        return;
+      }
+
+      const newUser = {
+        id: identifier,
+        name: fullName,
+        role: authRole,
+        classLevel,
+        passwordHash: await hashPasscode(password),
+        createdAt: new Date().toISOString()
+      };
+      await saveUserRecord(newUser);
+      loginSuccess(newUser);
+    }
+
+    function loginSuccess(user) {
+      currentUser = user;
+      writeLocal(STORAGE_KEYS.SESSION, user);
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+
+      if (user.role === 'learner') {
+        document.getElementById('instructorPortal').classList.add('hidden');
+        document.getElementById('learnerPortal').classList.remove('hidden');
+        initLearnerPortal();
+      } else {
+        document.getElementById('learnerPortal').classList.add('hidden');
+        document.getElementById('floatingTimerDock').classList.add('hidden');
+        document.getElementById('instructorPortal').classList.remove('hidden');
+        initInstructorPortal();
+      }
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById('learnerPortal').classList.add('hidden');
+      document.getElementById('instructorPortal').classList.add('hidden');
+      document.getElementById('floatingTimerDock').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.add('hidden');
+      document.getElementById('authSection').classList.remove('hidden');
+    }
+
+    // ==========================================
+    // UX PATTERN 07: SKELETON SCREEN HELPER
+    // ==========================================
+    function renderExamSkeletons() {
+      const container = document.getElementById('learnerExamList');
+      container.innerHTML = [1, 2].map(() => `
+        <div class="skeleton-card">
+          <div style="display:flex;justify-content:space-between;">
+            <div class="skeleton-box" style="width:90px;height:22px;border-radius:99px;"></div>
+            <div class="skeleton-box" style="width:110px;height:22px;border-radius:99px;"></div>
+          </div>
+          <div class="skeleton-box" style="width:82%;height:26px;"></div>
+          <div class="skeleton-box" style="width:100%;height:14px;"></div>
+          <div class="skeleton-box" style="width:65%;height:14px;"></div>
+          <div style="display:flex;gap:10px;margin-top:6px;">
+            <div class="skeleton-box" style="flex:1;height:40px;"></div>
+            <div class="skeleton-box" style="width:115px;height:40px;"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==========================================
+    // UX PATTERN 05: AUTOCOMPLETE SEARCH FOR EXAMS
+    // ==========================================
+    function handleExamAutocomplete(query) {
+      const q = (query || '').trim().toLowerCase();
+      const exams = readLocal(STORAGE_KEYS.EXAMS, []);
+      const dropdown = document.getElementById('examAutocompleteList');
+
+      renderLearnerExams(q);
+
+      if (!q) {
+        dropdown.classList.add('hidden');
+        return;
+      }
+
+      const matches = exams.filter(ex =>
+        ex.title.toLowerCase().includes(q) ||
+        ex.subject.toLowerCase().includes(q)
+      );
+
+      if (!matches.length) {
+        dropdown.innerHTML = `<div class="autocomplete-item" style="color:var(--slate-500);">No matching papers found</div>`;
+      } else {
+        dropdown.innerHTML = matches.map(ex => `
+          <div class="autocomplete-item" onclick="selectAutocompleteExam('${ex.title.replace(/'/g, "\\'")}')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <div>
+              <strong>${ex.subject}</strong> — ${ex.title}
+            </div>
+          </div>
+        `).join('');
+      }
+      dropdown.classList.remove('hidden');
+    }
+
+    function selectAutocompleteExam(title) {
+      const input = document.getElementById('examSearchInput');
+      input.value = title;
+      document.getElementById('examAutocompleteList').classList.add('hidden');
+      renderLearnerExams(title.toLowerCase());
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.autocomplete-wrap')) {
+        const dd = document.getElementById('examAutocompleteList');
+        if (dd) dd.classList.add('hidden');
+      }
+    });
+
+    // ==========================================
+    // LEARNER PORTAL LOGIC
+    // ==========================================
+    function initLearnerPortal() {
+      document.getElementById('learnerDisplayName').textContent = currentUser.name;
+      document.getElementById('learnerDisplayId').textContent = currentUser.id;
+      document.getElementById('accReadonlyId').value = currentUser.id;
+      document.getElementById('accNewName').value = currentUser.name;
+
+      // Show skeleton screens briefly while hydrating exam cards
+      renderExamSkeletons();
+      setTimeout(() => {
+        renderLearnerExams('');
+      }, 320);
+
+      populateUploadExamDropdown();
+      renderLearnerSubmissions();
+      resumeAnyActiveLearnerTimer();
+    }
+
+    function switchLearnerTab(tab) {
+      ['exams', 'upload', 'receipts', 'account'].forEach(t => {
+        document.getElementById(`learnerView${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`lNav${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'upload') syncSelectedUploadExam();
+      if (tab === 'receipts') renderLearnerSubmissions();
+    }
+
+    function getLearnerTimerKey(examId) {
+      return `${currentUser.id}__${examId}`;
+    }
+
+    function renderLearnerExams(filterQuery = '') {
+      const exams = readLocal(STORAGE_KEYS.EXAMS, []);
+      const timers = readLocal(STORAGE_KEYS.TIMERS, {});
+      const container = document.getElementById('learnerExamList');
+      container.innerHTML = '';
+
+      const filtered = filterQuery
+        ? exams.filter(ex => ex.title.toLowerCase().includes(filterQuery) || ex.subject.toLowerCase().includes(filterQuery))
+        : exams;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--slate-500);">No examination papers match your search filter.</div>`;
+        return;
+      }
+
+      filtered.forEach(exam => {
+        const tRecord = timers[getLearnerTimerKey(exam.id)];
+        let statusHtml = `<span class="badge badge-navy">Ready for Download</span>`;
+        if (tRecord) {
+          const rem = tRecord.expiresAt - Date.now();
+          statusHtml = rem > 0
+            ? `<span class="badge badge-gold">Timer Active</span>`
+            : `<span class="badge badge-crimson">Upload Time Expired</span>`;
+        }
+
+        const card = document.createElement('div');
+        card.style.cssText = 'border:1px solid var(--ivory-200);border-radius:14px;padding:18px;background:var(--ivory-50);display:flex;flex-direction:column;justify-content:space-between;gap:14px;';
+        card.innerHTML = `
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="badge badge-emerald">${exam.subject}</span>
+              ${statusHtml}
+            </div>
+            <h3 style="font-size:1.25rem;color:var(--navy-900);margin-bottom:6px;">${exam.title}</h3>
+            <p style="font-size:0.84rem;color:var(--slate-600);margin-bottom:10px;">${exam.instructions}</p>
+            <div style="font-size:0.82rem;font-weight:700;color:var(--navy-800);">
+              Allowed Duration: <span class="mono">${exam.durationMinutes} Minutes</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="flex:1;" onclick="downloadExamAndStartTimer('${exam.id}')">
+              ⬇ Download Paper PDF &amp; Start Timer
+            </button>
+            <button type="button" class="btn btn-outline" onclick="selectExamForUpload('${exam.id}')">
+              Submit Answer
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function downloadExamAndStartTimer(examId) {
+      const exams = readLocal(STORAGE_KEYS.EXAMS, []);
+      const exam = exams.find(e => e.id === examId);
+      if (!exam) return;
+
+      let fileName = `${exam.title.replace(/[^a-z0-9]/gi, '_')}.pdf`;
+      if (exam.pdfBase64) {
+        const link = document.createElement('a');
+        link.href = exam.pdfBase64;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      } else {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.setFillColor(12, 27, 54);
+        doc.rect(0, 0, 210, 32, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(16);
+        doc.text('ACADEMIC GIANTS EXAMINATION BOARD', 14, 15);
+        doc.setFontSize(10);
+        doc.text('Official Portal: https://academicgiants.github.io  |  Support: 0751341896', 14, 24);
+        doc.setTextColor(15, 23, 42);
+        doc.setFontSize(13);
+        doc.text(exam.title, 14, 46);
+        doc.setFontSize(10);
+        doc.text(`Candidate: ${currentUser.name} (${currentUser.id})`, 14, 55);
+        doc.text(`Duration: ${exam.durationMinutes} Minutes (Timer starts upon download completion)`, 14, 62);
+        doc.line(14, 67, 196, 67);
+        const splitLines = doc.splitTextToSize(exam.instructions + '\n\nSECTION A: Answer all questions clearly on your answer sheets, scan/export strictly as a single PDF file, and upload back to the Academic Giants Examination Portal before the countdown reaches 00:00:00.\n\nSTRICT NOTICE: Any work detected to be AI-generated or AI-guided will be rejected.', 180);
+        doc.text(splitLines, 14, 76);
+        doc.save(fileName);
+      }
+
+      const timers = readLocal(STORAGE_KEYS.TIMERS, {});
+      const key = getLearnerTimerKey(exam.id);
+      if (!timers[key]) {
+        const now = Date.now();
+        timers[key] = {
+          examId: exam.id,
+          learnerId: currentUser.id,
+          downloadedAt: now,
+          expiresAt: now + exam.durationMinutes * 60 * 1000
+        };
+        writeLocal(STORAGE_KEYS.TIMERS, timers);
+        if (useCloudDatabase && db) {
+          try {
+            await db.collection('ag_timers').doc(key).set(timers[key]);
+          } catch (err) {
+            console.warn('Cloud Database timer save failed:', err);
+          }
+        }
+      }
+
+      document.getElementById('stepCard1').classList.add('done');
+      document.getElementById('stepCircle1').textContent = '✓';
+      document.getElementById('stepCard2').classList.add('active');
+      renderLearnerExams(document.getElementById('examSearchInput').value.trim().toLowerCase());
+      startFloatingCountdown(exam.id);
+    }
+
+    function resumeAnyActiveLearnerTimer() {
+      const timers = readLocal(STORAGE_KEYS.TIMERS, {});
+      const userTimers = Object.values(timers).filter(t => t.learnerId === currentUser.id);
+      if (!userTimers.length) return;
+      userTimers.sort((a, b) => b.downloadedAt - a.downloadedAt);
+      startFloatingCountdown(userTimers[0].examId);
+    }
+
+    function startFloatingCountdown(examId) {
+      activeExamIdForTimer = examId;
+      const exams = readLocal(STORAGE_KEYS.EXAMS, []);
+      const exam = exams.find(e => e.id === examId);
+      const dock = document.getElementById('floatingTimerDock');
+      if (!exam) return;
+
+      dock.classList.remove('hidden');
+      document.getElementById('floatingTimerTitle').textContent = exam.title;
+
+      if (timerInterval) clearInterval(timerInterval);
+      const updateTick = () => {
+        const timers = readLocal(STORAGE_KEYS.TIMERS, {});
+        const rec = timers[getLearnerTimerKey(examId)];
+        if (!rec) return;
+        const diff = rec.expiresAt - Date.now();
+        const clockEl = document.getElementById('floatingTimerClock');
+        const badgeEl = document.getElementById('timerStateBadge');
+
+        if (diff <= 0) {
+          clockEl.textContent = '00:00:00';
+          dock.classList.remove('warning');
+          dock.classList.add('expired');
+          badgeEl.className = 'badge badge-crimson';
+          badgeEl.textContent = 'EXPIRED';
+          syncSelectedUploadExam();
+          return;
+        }
+
+        const hrs = Math.floor(diff / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        clockEl.textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+        if (diff < 5 * 60 * 1000) {
+          dock.classList.add('warning');
+          dock.classList.remove('expired');
+          badgeEl.className = 'badge badge-gold';
+          badgeEl.textContent = 'FINAL 5 MIN';
+        } else {
+          dock.classList.remove('warning', 'expired');
+          badgeEl.className = 'badge badge-emerald';
+          badgeEl.textContent = 'ACTIVE';
+        }
+      };
+
+      updateTick();
+      timerInterval = setInterval(updateTick, 1000);
+    }
+
+    function selectExamForUpload(examId) {
+      switchLearnerTab('upload');
+      document.getElementById('submitExamSelect').value = examId;
+      syncSelectedUploadExam();
+    }
+
+    function populateUploadExamDropdown() {
+      const exams = readLocal(STORAGE_KEYS.EXAMS, []);
+      const sel = document.getElementById('submitExamSelect');
+      sel.innerHTML = exams.map(e => `<option value="${e.id}">${e.title}</option>`).join('');
+    }
+
+    function syncSelectedUploadExam() {
+      const examId = document.getElementById('submitExamSelect').value;
+      const exams = readLocal(STORAGE_KEYS.EXAMS, []);
+      const exam = exams.find(e => e.id === examId);
+      const timers = readLocal(STORAGE_KEYS.TIMERS, {});
+      const rec = timers[getLearnerTimerKey(examId)];
+
+      const expiredAlert = document.getElementById('expiredHighAlert');
+      const badge = document.getElementById('uploadTimerBadge');
+      const fileInput = document.getElementById('answerPdfInput');
+      const submitBtn = document.getElementById('submitScriptBtn');
+
+      if (!rec) {
+        expiredAlert.classList.add('hidden');
+        badge.className = 'badge badge-gold';
+        badge.textContent = 'Not Downloaded Yet';
+        fileInput.disabled = false;
+        submitBtn.disabled = false;
+        return;
+      }
+
+      if (Date.now() >= rec.expiresAt) {
+        expiredAlert.classList.remove('hidden');
+        document.getElementById('expiredExamName').textContent = exam ? exam.title : examId;
+        badge.className = 'badge badge-crimson';
+        badge.textContent = 'EXPIRED — LOCKED';
+        fileInput.disabled = true;
+        submitBtn.disabled = true;
+      } else {
+        expiredAlert.classList.add('hidden');
+        badge.className = 'badge badge-emerald';
+        badge.textContent = 'Within Allowed Time';
+        fileInput.disabled = false;
+        submitBtn.disabled = false;
+      }
+    }
+
+    async function validateSelectedPdf(e) {
+      const file = e.target.files[0];
+      const fb = document.getElementById('pdfValidationFeedback');
+      validatedPdfFile = null;
+      validatedPdfBytes = null;
+
+      if (!file) {
+        fb.classList.add('hidden');
+        return;
+      }
+
+      if (!file.name.toLowerCase().endsWith('.pdf') || (file.type && file.type !== 'application/pdf')) {
+        fb.className = 'alert-box alert-danger';
+        fb.textContent = 'REJECTED: Only authentic PDF (.pdf) files are accepted.';
+        fb.classList.remove('hidden');
+        e.target.value = '';
+        return;
+      }
+
+      const arrayBuffer = await file.arrayBuffer();
+      const uint8 = new Uint8Array(arrayBuffer);
+      const header = String.fromCharCode(...uint8.slice(0, 5));
+      if (header !== '%PDF-') {
+        fb.className = 'alert-box alert-danger';
+        fb.textContent = 'REJECTED: Invalid PDF structure. Do not rename non-PDF files.';
+        fb.classList.remove('hidden');
+        e.target.value = '';
+        return;
+      }
+
+      const rawTextSnippet = new TextDecoder('latin1').decode(uint8.slice(0, Math.min(uint8.length, 150000))).toLowerCase();
+      const aiMarkers = ['chatgpt', 'openai', 'gpt-4', 'gpt-3.5', 'generated by ai', 'as an ai language model', 'claude.ai', 'anthropic', 'gemini ai', 'perplexity ai'];
+      const detectedMarker = aiMarkers.find(m => rawTextSnippet.includes(m));
+
+      if (detectedMarker) {
+        fb.className = 'alert-box alert-danger';
+        fb.textContent = `STRICTLY BLOCKED: AI-generated or AI-guided signature ("${detectedMarker}") detected in document metadata/content. AI assistance is strictly prohibited.`;
+        fb.classList.remove('hidden');
+        e.target.value = '';
+        return;
+      }
+
+      validatedPdfFile = file;
+      validatedPdfBytes = arrayBuffer;
+      fb.className = 'alert-box alert-success';
+      fb.textContent = `PDF Verified (${(file.size / 1024).toFixed(1)} KB). Ready for submission.`;
+      fb.classList.remove('hidden');
+    }
+
+    async function submitLearnerScript() {
+      const examId = document.getElementById('submitExamSelect').value;
+      const timers = readLocal(STORAGE_KEYS.TIMERS, {});
+      const rec = timers[getLearnerTimerKey(examId)];
+
+      if (!rec) {
+        alert('Please download the examination paper first so your official timer starts.');
+        return;
+      }
+      if (Date.now() >= rec.expiresAt) {
+        syncSelectedUploadExam();
+        alert('PAPER UPLOAD TIME HAS EXPIRED. No upload is allowed.');
+        return;
+      }
+      if (!validatedPdfFile || !validatedPdfBytes) {
+        alert('Please select a valid PDF answer file first.');
+        return;
+      }
+      if (!document.getElementById('antiAiDeclaration').checked) {
+        alert('You must confirm the Academic Integrity & Anti-AI Declaration before submitting.');
+        return;
+      }
+
+      const exams = readLocal(STORAGE_KEYS.EXAMS, []);
+      const exam = exams.find(e => e.id === examId);
+
+      const base64Pdf = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(validatedPdfFile);
+      });
+
+      const submission = {
+        receiptId: 'RCP-' + Date.now().toString().slice(-6),
+        examId,
+        examTitle: exam ? exam.title : examId,
+        learnerId: currentUser.id,
+        learnerName: currentUser.name,
+        submittedAt: new Date().toISOString(),
+        fileName: validatedPdfFile.name,
+        originalPdfBase64: base64Pdf,
+        markedPdfBase64: null,
+        score: 'Pending Marking',
+        remarks: 'Awaiting instructor review'
+      };
+
+      const subs = readLocal(STORAGE_KEYS.SUBMISSIONS, []);
+      subs.push(submission);
+      writeLocal(STORAGE_KEYS.SUBMISSIONS, subs);
+      if (useCloudDatabase && db) {
+        try {
+          await db.collection('ag_submissions').doc(submission.receiptId).set(submission);
+        } catch (err) {
+          console.warn('Cloud Database submission save failed:', err);
+        }
+      }
+
+      document.getElementById('stepCard2').classList.add('done');
+      document.getElementById('stepCircle2').textContent = '✓';
+      document.getElementById('stepCard3').classList.add('done');
+      document.getElementById('stepCircle3').textContent = '✓';
+      document.getElementById('stepCard4').classList.add('active');
+      alert(`Submission Successful! Receipt ID: ${submission.receiptId}`);
+      switchLearnerTab('receipts');
+    }
+
+    function renderLearnerSubmissions() {
+      const subs = readLocal(STORAGE_KEYS.SUBMISSIONS, []).filter(s => s.learnerId === currentUser.id);
+      const tbody = document.getElementById('learnerSubmissionsTable');
+      if (!subs.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--slate-500);">No scripts submitted yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = subs.map(s => `
+        <tr>
+          <td class="mono"><strong>${s.receiptId}</strong></td>
+          <td>${s.examTitle}</td>
+          <td>${new Date(s.submittedAt).toLocaleString()}</td>
+          <td>
+            <span class="badge ${s.markedPdfBase64 ? 'badge-emerald' : 'badge-gold'}">${s.score}</span>
+            <div style="font-size:0.76rem;color:var(--slate-500);margin-top:3px;">${s.remarks || ''}</div>
+          </td>
+          <td>
+            ${s.markedPdfBase64
+              ? `<a href="${s.markedPdfBase64}" download="MARKED_${s.fileName}" class="btn btn-emerald btn-sm">⬇ Download Marked PDF</a>`
+              : `<span style="font-size:0.8rem;color:var(--slate-500);">Under Review</span>`}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ==========================================
+    // INSTRUCTOR PORTAL LOGIC
+    // ==========================================
+    function initInstructorPortal() {
+      document.getElementById('instReadonlyId').value = currentUser.id;
+      document.getElementById('instNewName').value = currentUser.name;
+      renderInstructorExams();
+      randomizeCredentialFields();
+      renderRegisteredLearners();
+      populateMarkingDropdown();
+    }
+
+    function switchInstructorTab(tab) {
+      ['publish', 'mark', 'learners', 'account'].forEach(t => {
+        document.getElementById(`instructorView${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`iNav${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'mark') populateMarkingDropdown();
+      if (tab === 'learners') renderRegisteredLearners();
+    }
+
+    async function publishNewExam(e) {
+      e.preventDefault();
+      const title = document.getElementById('examTitleInput').value.trim();
+      const subject = document.getElementById('examSubjectInput').value.trim();
+      const durationMinutes = parseInt(document.getElementById('examDurationInput').value, 10);
+      const instructions = document.getElementById('examInstructionsInput').value.trim();
+      const fileInput = document.getElementById('examPdfUpload');
+
+      let pdfBase64 = null;
+      if (fileInput.files[0]) {
+        pdfBase64 = await new Promise(res => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.readAsDataURL(fileInput.files[0]);
+        });
+      }
+
+      const newExam = {
+        id: 'EXAM-' + Date.now().toString().slice(-5),
+        title,
+        subject,
+        durationMinutes,
+        instructions,
+        pdfBase64
+      };
+
+      const exams = readLocal(STORAGE_KEYS.EXAMS, []);
+      exams.unshift(newExam);
+      writeLocal(STORAGE_KEYS.EXAMS, exams);
+      if (useCloudDatabase && db) {
+        try {
+          await db.collection('ag_exams').doc(newExam.id).set(newExam);
+        } catch (err) {
+          console.warn('Cloud Database exam save failed:', err);
+        }
+      }
+
+      e.target.reset();
+      renderInstructorExams();
+      alert('Examination published successfully to all learners.');
+    }
+
+    function renderInstructorExams() {
+      const exams = readLocal(STORAGE_KEYS.EXAMS, []);
+      const box = document.getElementById('instructorExamList');
+      box.innerHTML = exams.map(ex => `
+        <div style="border:1px solid var(--ivory-200);border-radius:10px;padding:14px;background:var(--ivory-50);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <span class="badge badge-navy">${ex.subject} &bull; ${ex.durationMinutes} mins</span>
+            <div style="font-weight:700;color:var(--navy-900);margin-top:4px;">${ex.title}</div>
+          </div>
+          <button type="button" class="btn btn-crimson btn-sm" onclick="confirmDeleteExam('${ex.id}', '${ex.title.replace(/'/g, "\\'")}')">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function confirmDeleteExam(examId, title) {
+      openConfirmDialog({
+        title: 'Delete this examination?',
+        description: `Are you sure you want to remove "${title}"? This action cannot be undone.`,
+        confirmLabel: 'Delete',
+        tone: 'danger',
+        onConfirm: () => deleteExam(examId)
+      });
+    }
+
+    async function deleteExam(examId) {
+      const exams = readLocal(STORAGE_KEYS.EXAMS, []).filter(e => e.id !== examId);
+      writeLocal(STORAGE_KEYS.EXAMS, exams);
+      if (useCloudDatabase && db) {
+        try {
+          await db.collection('ag_exams').doc(examId).delete();
+        } catch (err) {
+          console.warn('Cloud Database exam delete failed:', err);
+        }
+      }
+      renderInstructorExams();
+    }
+
+    // Learner Credential Generator
+    function randomizeCredentialFields() {
+      const randNum = Math.floor(100 + Math.random() * 899);
+      document.getElementById('genLearnerId').value = `AG-2026-${randNum}`;
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let pass = '';
+      for (let i = 0; i < 6; i++) pass += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById('genLearnerPass').value = pass;
+    }
+
+    async function generateSingleLearnerAccount(e) {
+      e.preventDefault();
+      const name = document.getElementById('genLearnerName').value.trim();
+      const classLevel = document.getElementById('genLearnerClass').value;
+      const id = document.getElementById('genLearnerId').value.trim();
+      const password = document.getElementById('genLearnerPass').value.trim();
+
+      await saveUserRecord({
+        id,
+        name,
+        role: 'learner',
+        classLevel,
+        passwordHash: await hashPasscode(password),
+        createdAt: new Date().toISOString()
+      });
+
+      document.getElementById('genLearnerName').value = '';
+      randomizeCredentialFields();
+      renderRegisteredLearners();
+      alert(`Learner Account Created:\nID: ${id}\nPasscode: ${password}`);
+    }
+
+    async function generateBatchLearners() {
+      const count = parseInt(document.getElementById('batchCountInput').value, 10) || 5;
+      const classLevel = document.getElementById('genLearnerClass').value;
+      for (let i = 0; i < count; i++) {
+        const randNum = Math.floor(1000 + Math.random() * 8999);
+        const id = `AG-2026-${randNum}`;
+        const password = Math.random().toString(36).slice(-6).toUpperCase();
+        await saveUserRecord({
+          id,
+          name: `Candidate ${randNum}`,
+          role: 'learner',
+          classLevel,
+          passwordHash: await hashPasscode(password),
+          createdAt: new Date().toISOString()
+        });
+      }
+      renderRegisteredLearners();
+      alert(`${count} learner login accounts generated and stored.`);
+    }
+
+    function renderRegisteredLearners(filterQuery = '') {
+      const q = (filterQuery || '').trim().toLowerCase();
+      let learners = readLocal(STORAGE_KEYS.USERS, []).filter(u => u.role === 'learner');
+      document.getElementById('learnerCountBadge').textContent = `${learners.length} Learners`;
+      if (q) {
+        learners = learners.filter(l =>
+          l.id.toLowerCase().includes(q) ||
+          l.name.toLowerCase().includes(q) ||
+          (l.classLevel && l.classLevel.toLowerCase().includes(q))
+        );
+      }
+      const tbody = document.getElementById('registeredLearnersTable');
+      tbody.innerHTML = learners.map(l => `
+        <tr>
+          <td class="mono"><strong>${l.id}</strong></td>
+          <td>${l.name}</td>
+          <td>${l.classLevel || '-'}</td>
+          <td class="mono">••••••••</td>
+          <td><button type="button" class="btn btn-crimson btn-sm" onclick="confirmRemoveLearner('${l.id}', '${l.name.replace(/'/g, "\\'")}')">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function confirmRemoveLearner(id, name) {
+      openConfirmDialog({
+        title: 'Delete learner login?',
+        description: `Remove ${name} (${id}) from registered learners? This action cannot be undone.`,
+        confirmLabel: 'Delete',
+        tone: 'danger',
+        onConfirm: () => removeLearner(id)
+      });
+    }
+
+    async function removeLearner(id) {
+      await deleteUserRecord(id);
+      renderRegisteredLearners(document.getElementById('learnerSearchInput').value);
+    }
+
+    // ==========================================
+    // RED-PEN PDF MARKING & RETURN STUDIO
+    // ==========================================
+    function populateMarkingDropdown() {
+      const subs = readLocal(STORAGE_KEYS.SUBMISSIONS, []);
+      const sel = document.getElementById('markingSubmissionSelect');
+      if (!subs.length) {
+        sel.innerHTML = `<option value="">No learner submissions available yet</option>`;
+        return;
+      }
+      sel.innerHTML = subs.map(s => `<option value="${s.receiptId}">${s.receiptId} — ${s.learnerName} (${s.examTitle})</option>`).join('');
+      loadSubmissionIntoMarker();
+    }
+
+    async function loadSubmissionIntoMarker() {
+      const receiptId = document.getElementById('markingSubmissionSelect').value;
+      const subs = readLocal(STORAGE_KEYS.SUBMISSIONS, []);
+      const sub = subs.find(s => s.receiptId === receiptId);
+      activeMarkingSubmissionId = receiptId;
+      markerStrokesByPage = {};
+      markerCurrentPage = 1;
+
+      if (!sub || !sub.originalPdfBase64) return;
+      document.getElementById('awardedScoreInput').value = sub.score !== 'Pending Marking' ? sub.score : '';
+      document.getElementById('examinerRemarkInput').value = sub.remarks || '';
+
+      const raw = atob(sub.originalPdfBase64.split(',')[1]);
+      const uint8 = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) uint8[i] = raw.charCodeAt(i);
+
+      markerPdfDoc = await pdfjsLib.getDocument({ data: uint8 }).promise;
+      markerTotalPages = markerPdfDoc.numPages;
+      await renderMarkerPage();
+    }
+
+    async function renderMarkerPage() {
+      const canvas = document.getElementById('pdfMarkerCanvas');
+      const ctx = canvas.getContext('2d');
+      document.getElementById('markerPageIndicator').textContent = `Page ${markerCurrentPage} / ${markerTotalPages}`;
+
+      if (markerPdfDoc) {
+        const page = await markerPdfDoc.getPage(markerCurrentPage);
+        const viewport = page.getViewport({ scale: 1.35 });
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: ctx, viewport }).promise;
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      const strokes = markerStrokesByPage[markerCurrentPage] || [];
+      strokes.forEach(st => {
+        if (st.stamp) {
+          ctx.font = 'bold 34px Plus Jakarta Sans, sans-serif';
+          ctx.fillStyle = st.color;
+          ctx.fillText(st.stamp, st.x, st.y);
+        } else if (st.points.length > 1) {
+          ctx.beginPath();
+          ctx.strokeStyle = st.color;
+          ctx.lineWidth = st.width;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.moveTo(st.points[0].x, st.points[0].y);
+          for (let i = 1; i < st.points.length; i++) ctx.lineTo(st.points[i].x, st.points[i].y);
+          ctx.stroke();
+        }
+      });
+    }
+
+    function changeMarkerPage(delta) {
+      if (!markerPdfDoc) return;
+      const next = markerCurrentPage + delta;
+      if (next >= 1 && next <= markerTotalPages) {
+        markerCurrentPage = next;
+        renderMarkerPage();
+      }
+    }
+
+    function getCanvasCoords(e) {
+      const canvas = document.getElementById('pdfMarkerCanvas');
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    const markerCanvas = document.getElementById('pdfMarkerCanvas');
+    markerCanvas.addEventListener('pointerdown', (e) => {
+      isDrawing = true;
+      const pt = getCanvasCoords(e);
+      currentStroke = {
+        color: document.getElementById('penColorPicker').value,
+        width: parseInt(document.getElementById('penWidthPicker').value, 10),
+        points: [pt]
+      };
+      if (!markerStrokesByPage[markerCurrentPage]) markerStrokesByPage[markerCurrentPage] = [];
+      markerStrokesByPage[markerCurrentPage].push(currentStroke);
+    });
+
+    markerCanvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing || !currentStroke) return;
+      const pt = getCanvasCoords(e);
+      currentStroke.points.push(pt);
+      const ctx = markerCanvas.getContext('2d');
+      const pts = currentStroke.points;
+      ctx.beginPath();
+      ctx.strokeStyle = currentStroke.color;
+      ctx.lineWidth = currentStroke.width;
+      ctx.lineCap = 'round';
+      ctx.moveTo(pts[pts.length - 2].x, pts[pts.length - 2].y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+    });
+
+    window.addEventListener('pointerup', () => { isDrawing = false; currentStroke = null; });
+
+    function stampMark(symbol) {
+      if (!markerStrokesByPage[markerCurrentPage]) markerStrokesByPage[markerCurrentPage] = [];
+      markerStrokesByPage[markerCurrentPage].push({
+        stamp: symbol,
+        color: document.getElementById('penColorPicker').value,
+        x: 80 + Math.random() * 240,
+        y: 120 + Math.random() * 320
+      });
+      renderMarkerPage();
+    }
+
+    function undoLastStroke() {
+      if (markerStrokesByPage[markerCurrentPage]?.length) {
+        markerStrokesByPage[markerCurrentPage].pop();
+        renderMarkerPage();
+      }
+    }
+
+    function clearPageAnnotations() {
+      markerStrokesByPage[markerCurrentPage] = [];
+      renderMarkerPage();
+    }
+
+    async function saveAndReturnMarkedPdf() {
+      if (!activeMarkingSubmissionId || !markerPdfDoc) {
+        alert('Please select a submitted learner script first.');
+        return;
+      }
+      const score = document.getElementById('awardedScoreInput').value.trim() || 'Marked';
+      const remarks = document.getElementById('examinerRemarkInput').value.trim();
+
+      const { jsPDF } = window.jspdf;
+      const outPdf = new jsPDF('p', 'pt', 'a4');
+      const savedPage = markerCurrentPage;
+
+      for (let p = 1; p <= markerTotalPages; p++) {
+        markerCurrentPage = p;
+        await renderMarkerPage();
+        const imgData = markerCanvas.toDataURL('image/jpeg', 0.90);
+        if (p > 1) outPdf.addPage();
+        outPdf.addImage(imgData, 'JPEG', 0, 0, 595, 842);
+      }
+
+      markerCurrentPage = savedPage;
+      await renderMarkerPage();
+
+      const markedDataUrl = outPdf.output('datauristring');
+      const subs = readLocal(STORAGE_KEYS.SUBMISSIONS, []);
+      const idx = subs.findIndex(s => s.receiptId === activeMarkingSubmissionId);
+      if (idx >= 0) {
+        subs[idx].markedPdfBase64 = markedDataUrl;
+        subs[idx].score = score;
+        subs[idx].remarks = remarks;
+        writeLocal(STORAGE_KEYS.SUBMISSIONS, subs);
+        if (useCloudDatabase && db) {
+          try {
+            await db.collection('ag_submissions').doc(activeMarkingSubmissionId).set(subs[idx], { merge: true });
+          } catch (err) {
+            console.warn('Cloud Database marked script save failed:', err);
+          }
+        }
+      }
+      alert('Marked PDF saved and returned to the learner portal!');
+    }
+
+    // Update User Credentials
+    async function updateCurrentUserCredentials() {
+      const isLearner = currentUser.role === 'learner';
+      const newName = document.getElementById(isLearner ? 'accNewName' : 'instNewName').value.trim();
+      const newPass = document.getElementById(isLearner ? 'accNewPassword' : 'instNewPassword').value.trim();
+
+      if (newName) currentUser.name = newName;
+      if (newPass) {
+        if (newPass.length < 5) {
+          alert('Password must be at least 5 characters.');
+          return;
+        }
+        currentUser.passwordHash = await hashPasscode(newPass);
+        delete currentUser.password;
+      }
+      currentUser.updatedAt = new Date().toISOString();
+      await saveUserRecord(currentUser);
+      writeLocal(STORAGE_KEYS.SESSION, currentUser);
+      if (isLearner) document.getElementById('learnerDisplayName').textContent = currentUser.name;
+      alert('Credentials updated and synced successfully.');
+    }
+
+    // Boot
+    (async function boot() {
+      await initStorage();
+      const savedSession = readLocal(STORAGE_KEYS.SESSION, null);
+      if (savedSession) loginSuccess(savedSession);
+    })();
+  </script>
+</body>
+</html>
